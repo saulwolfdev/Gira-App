@@ -11,7 +11,7 @@ npm install
 npm run dev:all
 ```
 
-Para reinstalar exactamente el lockfile, usá `npm ci`. El comando combinado prepara copias del mock, inicia Next y Storybook, y observa los JSON de tokens con el mismo observador de `npm run dev`. Si Storybook se detiene, Next y el observador siguen activos. VS Code ofrece **Tasks: Run Task → Start All Environments** y tareas individuales en [tasks.json](.vscode/tasks.json).
+Para reinstalar exactamente el lockfile, usá `npm ci`. El comando combinado prepara las copias del mock y resuelve Next y Storybook por separado. Reutiliza las instancias de GIRA que encuentre en los puertos solicitados e inicia los entornos faltantes. Si un puerto pertenece a otro servicio o un entorno falla, se informa el error y el otro entorno continúa. El observador de tokens se mantiene mientras el comando tenga algún servidor propio en ejecución. VS Code ofrece **Tasks: Run Task → Start All Environments** y tareas individuales en [tasks.json](.vscode/tasks.json).
 
 | Entorno | URL o entrada |
 | --- | --- |
@@ -34,7 +34,7 @@ Para reinstalar exactamente el lockfile, usá `npm ci`. El comando combinado pre
 | `npm run build`, `npm run build-storybook` | Compilar React y Storybook por separado. |
 | `npm run build:preview`, luego `npm run preview` | Compilar y abrir la preview estática con las rutas históricas. |
 
-Detené un comando con **Ctrl+C** en su terminal o con **Tasks: Terminate Task** en VS Code, y reinicialo ejecutándolo otra vez. Si un puerto está ocupado, cerrá la instancia anterior desde su terminal o elegí otro. Los enlaces del Hub muestran los puertos predeterminados.
+Detené un comando con **Ctrl+C** en su terminal o con **Tasks: Terminate Task** en VS Code, y reinicialo ejecutándolo otra vez. `dev:all` solo cierra los servidores que inició. Una instancia reutilizada se detiene desde su terminal original. Si ambos entornos ya están activos, el comando confirma su reutilización y devuelve el control a la terminal. Si otro servicio ocupa un puerto, elegí otro. Los enlaces del Hub muestran los puertos predeterminados.
 
 ```powershell
 npm run dev -- --port 3001
@@ -44,6 +44,12 @@ npm run dev:all -- --port 3001
 # Después de detener el comando combinado
 Remove-Item Env:GIRA_STORYBOOK_PORT
 npm run preview -- --port 4174
+```
+
+En Git Bash, usá la variable de entorno en la misma línea:
+
+```bash
+GIRA_STORYBOOK_PORT=6007 npm run dev:all -- --port 3001
 ```
 
 ## Modificar el producto

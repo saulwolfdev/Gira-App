@@ -1,0 +1,18 @@
+[17:15:45.507] [INFO] storybook v11.0.1
+[17:15:46.166] [DEBUG] Getting package.json info for C:/dev/Gira-App/package.json...
+[17:15:46.734] [DEBUG] Could not determine @babel/preset-env version in use. In case of runtime errors with @babel/preset-env, you may need to set the babelRemoveBugfixes feature flag in your `main.ts` file.
+[17:15:46.804] [DEBUG] Serving static files from public at /
+[17:15:46.804] [INFO] Starting...
+[17:15:46.960] [DEBUG] Starting preview..
+[17:15:47.761] [DEBUG] Change detection: snapshotting Vite resolve config (restart required if vite.config.ts changes)
+[17:15:47.762] [DEBUG] Change detection: ignored 34 regex alias(es); related modules tracked as opaque-leaf.
+[17:15:47.762] [DEBUG] ChangeDetectionResolverFactory: skipped regex aliases [/^react$/, /^react\/jsx-runtime$/, /^react\/jsx-dev-runtime$/, /^react-dom$/, /^react-dom\/server$/, /^react-dom\/test-utils$/, /^react-dom\/client$/, /^react-dom\/cjs\/react-dom\.development\.js$/, /^react-dom\/server$/, /^react-dom(\/.*)?$/, /^react(\/.*)?$/, /^@storybook\/global$/, /^storybook\/test$/, /^storybook\/actions$/, /^storybook\/preview-api$/, /^storybook\/internal\/channels$/, /^storybook\/internal\/client-logger$/, /^storybook\/internal\/core-events$/, /^storybook\/internal\/preview-errors$/, /^storybook\/internal\/types$/, /^storybook\/internal\/preview-api$/, /^react$/, /^react\/jsx-runtime$/, /^react\/jsx-dev-runtime$/, /^react-dom$/, /^react-dom\/server$/, /^react-dom\/test-utils$/, /^react-dom\/client$/, /^react-dom\/cjs\/react-dom\.development\.js$/, /^react-dom\/server$/, /^react-dom(\/.*)?$/, /^react(\/.*)?$/, /^\/?@vite\/env/, /^\/?@vite\/client/]
+[17:15:47.779] [ERROR] Error: listen EADDRINUSE: address already in use 127.0.0.1:6006
+    at Server.setupListenHandle [as _listen2] (node:net:2009:16)
+    at listenInCluster (node:net:2066:12)
+    at node:net:2275:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[17:15:47.781] [WARN] Broken build, fix the error above.
+You may need to refresh the browser.
+[17:15:47.944] [DEBUG] Change detection graph built: 4 stories, 16 deps tracked, 181ms
+[17:18:07.545] [PROMPT] Would you like to send anonymous crash reports to improve Storybook and fix bugs faster? {"choice":true}
