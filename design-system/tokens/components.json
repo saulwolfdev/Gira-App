@@ -1,0 +1,58 @@
+{
+  "space": {
+    "hero-offset": {
+      "$type": "dimension",
+      "$value": "{size.px14}"
+    },
+    "hero-inline": {
+      "$type": "dimension",
+      "$value": "{size.px16}"
+    },
+    "hero-block": {
+      "$type": "dimension",
+      "$value": "{size.px22}"
+    },
+    "tile-padding": {
+      "$type": "dimension",
+      "$value": "{size.px12}"
+    }
+  },
+  "radius": {
+    "hero": {
+      "$type": "dimension",
+      "$value": "{size.px24}"
+    },
+    "tile": {
+      "$type": "dimension",
+      "$value": "{size.px22}"
+    },
+    "action": {
+      "$type": "dimension",
+      "$value": "{size.px28}"
+    }
+  },
+  "hero": {
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{size.px320}"
+    },
+    "bottle-height": {
+      "$type": "dimension",
+      "$value": "{size.px275}"
+    },
+    "bottle-width": {
+      "$type": "dimension",
+      "$value": "{size.px135}"
+    },
+    "headline-size": {
+      "$type": "dimension",
+      "$value": "{size.px36}"
+    }
+  },
+  "tile": {
+    "art-height": {
+      "$type": "dimension",
+      "$value": "{size.px150}"
+    }
+  }
+}

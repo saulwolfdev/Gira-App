@@ -1,0 +1,247 @@
+{
+  "palette": {
+    "canvas": {
+      "$type": "color",
+      "$value": "#090c0b"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "#0c0f0e"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#f7f7f5"
+    },
+    "dust": {
+      "$type": "color",
+      "$value": "#a9aeaa"
+    },
+    "lime": {
+      "$type": "color",
+      "$value": "#caff00"
+    },
+    "inkOnLime": {
+      "$type": "color",
+      "$value": "#101400"
+    },
+    "hero": {
+      "$type": "color",
+      "$value": "#101511"
+    },
+    "heroGlow": {
+      "$type": "color",
+      "$value": "#6da90055"
+    },
+    "heroBorder": {
+      "$type": "color",
+      "$value": "#252e26"
+    },
+    "tile": {
+      "$type": "color",
+      "$value": "#171b19"
+    },
+    "tileBorder": {
+      "$type": "color",
+      "$value": "#303830"
+    },
+    "tileGlow": {
+      "$type": "color",
+      "$value": "#6c961c28"
+    },
+    "heroShadow": {
+      "$type": "color",
+      "$value": "#b9ff0040"
+    }
+  },
+  "size": {
+    "px2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "px4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "px6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "px8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "px10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    },
+    "px12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "px14": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
+    },
+    "px15": {
+      "$type": "dimension",
+      "$value": {
+        "value": 15,
+        "unit": "px"
+      }
+    },
+    "px16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "px20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "px22": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      }
+    },
+    "px24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "px28": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "px32": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "px36": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "px50": {
+      "$type": "dimension",
+      "$value": {
+        "value": 50,
+        "unit": "px"
+      }
+    },
+    "px76": {
+      "$type": "dimension",
+      "$value": {
+        "value": 76,
+        "unit": "px"
+      }
+    },
+    "px135": {
+      "$type": "dimension",
+      "$value": {
+        "value": 135,
+        "unit": "px"
+      }
+    },
+    "px150": {
+      "$type": "dimension",
+      "$value": {
+        "value": 150,
+        "unit": "px"
+      }
+    },
+    "px275": {
+      "$type": "dimension",
+      "$value": {
+        "value": 275,
+        "unit": "px"
+      }
+    },
+    "px320": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      }
+    },
+    "px360": {
+      "$type": "dimension",
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      }
+    },
+    "px480": {
+      "$type": "dimension",
+      "$value": {
+        "value": 480,
+        "unit": "px"
+      }
+    },
+    "px700": {
+      "$type": "dimension",
+      "$value": {
+        "value": 700,
+        "unit": "px"
+      }
+    }
+  },
+  "type": {
+    "body": {
+      "$type": "fontFamily",
+      "$value": ["system-ui", "sans-serif"]
+    },
+    "displayWeight": {
+      "$type": "fontWeight",
+      "$value": 950
+    },
+    "bodySize": {
+      "$type": "dimension",
+      "$value": {
+        "value": 15,
+        "unit": "px"
+      }
+    },
+    "bodyLine": {
+      "$type": "number",
+      "$value": 1.5
+    }
+  }
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>GIRA · Brand Studio</title>
+  <link rel="stylesheet" href="../tokens.generated.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--color-surface, #0c0f0e);
+      color: var(--color-text, #f7f7f5);
+      font: 1rem/1.5 var(--font-body, system-ui, sans-serif);
+    }
+    main { width: min(100%, 480px); margin: auto; padding: 32px 20px; }
+    h1 { margin: 16px 0 24px; font-size: 2rem; line-height: 1.06; }
+    label { display: block; margin-bottom: 6px; }
+    select, button { font: inherit; }
+    select {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid #3c453e;
+      border-radius: 13px;
+      padding: 8px 12px;
+      color: inherit;
+      background: #171c19;
+    }
+    figure {
+      margin: 16px 0;
+      overflow: hidden;
+      border: 1px solid #2d342f;
+      border-radius: 24px;
+    }
+    svg { display: block; width: 100%; height: auto; }
+    a { color: var(--color-accent, #caff00); }
+    button {
+      width: 100%;
+      min-height: 50px;
+      border: 0;
+      border-radius: 28px;
+      background: var(--color-accent, #caff00);
+      color: var(--color-on-accent, #101400);
+      font-weight: 750;
+      cursor: pointer;
+    }
+    :focus-visible { outline: 2px solid var(--color-accent, #caff00); outline-offset: 3px; }
+    #photo-choice[hidden], #photo-preview[hidden] { display: none; }
+    #photo-preview { display: grid; place-items: center; min-height: 240px; }
+    #photo-preview img { max-width: 100%; width: auto; height: 216px; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../design-lab/index.html">Volver al Design Lab</a>
+    <h1>Brand Studio</h1>
+
+    <label for="brand">Marca</label>
+    <select id="brand">
+      <option value="gira">Gira</option>
+      <option value="seguila">Seguíla</option>
+      <option value="pinto">Pintó</option>
+    </select>
+
+    <figure>
+      <svg id="lockup" xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="lockup-title">
+        <title id="lockup-title">Marca Gira sobre fondo carbón</title>
+        <rect id="lockup-surface" width="800" height="450" fill="#0c0f0e"/>
+        <text id="lockup-name" x="400" y="244" text-anchor="middle" font-size="96" font-weight="950" font-style="italic" letter-spacing="-5" fill="#f7f7f5">Gira</text>
+        <path id="lockup-accent" fill="#caff00" d="M322 267 L423 251 L478 254 L469 265 L416 260 Z"/>
+      </svg>
+    </figure>
+    <button id="download" type="button">Descargar marca en SVG</button>
+
+    <section aria-labelledby="product-assets-title">
+      <h2 id="product-assets-title">Fotografías de producto</h2>
+      <p id="photo-status" role="status">Cargando catálogo de imágenes…</p>
+      <label id="photo-choice" hidden>Producto <select id="photo-product"></select></label>
+      <figure id="photo-preview" hidden><img alt=""></figure>
+      <p><a href="../lab/images/">Evaluar imágenes en Image Lab</a></p>
+    </section>
+  </main>
+  <script>
+    const brandSelect = document.querySelector('#brand');
+    const lockup = document.querySelector('#lockup');
+    const lockupTitle = document.querySelector('#lockup-title');
+    const lockupName = document.querySelector('#lockup-name');
+    const lockupAccent = document.querySelector('#lockup-accent');
+
+    function applySharedStyles() {
+      const styles = getComputedStyle(document.body);
+      document.querySelector('#lockup-surface').setAttribute('fill', styles.backgroundColor);
+      lockupName.setAttribute('fill', styles.color);
+      lockupName.setAttribute('font-family', styles.fontFamily);
+      lockupAccent.setAttribute('fill', styles.getPropertyValue('--color-accent').trim() || '#caff00');
+    }
+
+    function renderBrand() {
+      const name = brandSelect.selectedOptions[0].textContent;
+      lockupTitle.textContent = 'Marca ' + name + ' sobre fondo carbón';
+      lockupName.textContent = name;
+
+      const { x, width } = lockupName.getBBox();
+      const left = x + width * 0.05;
+      const markWidth = width * 0.9;
+      lockupAccent.setAttribute('d', [
+        'M', left, 267,
+        'L', left + markWidth * 0.65, 251,
+        'L', left + markWidth, 254,
+        'L', left + markWidth * 0.94, 265,
+        'L', left + markWidth * 0.6, 260,
+        'Z'
+      ].join(' '));
+    }
+
+    brandSelect.addEventListener('change', renderBrand);
+    document.querySelector('#download').addEventListener('click', () => {
+      const source = new XMLSerializer().serializeToString(lockup);
+      const url = URL.createObjectURL(new Blob([source], { type: 'image/svg+xml;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = brandSelect.value + '-marca.svg';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    applySharedStyles();
+    renderBrand();
+    async function loadProductPhotos() {
+      const status = document.querySelector('#photo-status');
+      const choice = document.querySelector('#photo-choice');
+      const select = document.querySelector('#photo-product');
+      const preview = document.querySelector('#photo-preview');
+      const image = preview.querySelector('img');
+
+      try {
+        const response = await fetch('../assets/product-images.json');
+        if (!response.ok) throw new Error('Registro de imágenes no disponible');
+        const registry = await response.json();
+        const entries = Object.values(registry).filter((entry) => entry.photo);
+
+        if (!entries.length) {
+          status.textContent = 'Todavía no hay fotografías aprobadas. Las ilustraciones provisionales están en Image Lab.';
+          return;
+        }
+
+        select.replaceChildren(...entries.map((entry, index) => new Option(entry.name, String(index))));
+        choice.hidden = false;
+
+        function renderPhoto() {
+          const { photo } = entries[Number(select.value)];
+          const expectedUrl = new URL('../' + photo.src, window.location.href).href;
+          preview.hidden = true;
+          status.textContent = 'Cargando fotografía…';
+          image.onload = () => {
+            if (image.currentSrc !== expectedUrl) return;
+            preview.hidden = false;
+            status.textContent = 'Fotografía de producto';
+          };
+          image.onerror = () => {
+            preview.hidden = true;
+            status.textContent = 'La fotografía no pudo cargarse. Podés evaluar el recurso provisional en Image Lab.';
+          };
+          image.alt = photo.alt;
+          image.src = expectedUrl;
+        }
+
+        select.addEventListener('change', renderPhoto);
+        renderPhoto();
+      } catch {
+        status.textContent = 'El catálogo de imágenes no está disponible.';
+      }
+    }
+
+    loadProductPhotos();
+  </script>
+</body>
+</html>

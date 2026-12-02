@@ -1,2 +1,13 @@
 [build]
   publish = "."
+
+[context.deploy-preview]
+  command = "npm run build:preview"
+  publish = "preview"
+
+[context.branch-deploy]
+  command = "npm run build:preview"
+  publish = "preview"
+
+[build.environment]
+  NODE_VERSION = "24"

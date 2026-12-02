@@ -1,18 +1,27 @@
-# GIRA · MVP V6
+# GIRA / Wolf Night
 
-Prototipo interactivo mobile-first en HTML, CSS y JavaScript. Abrir `index.html` en el navegador. No requiere instalación ni compilación.
+Home React y sistema de diseño en evolución sobre el prototipo funcional GIRA V7.
 
-## Despliegue
-Importar este repositorio en Netlify, rama `main`, sin comando de build, directorio de publicación `.`.
+```powershell
+npm ci
+npm run dev:all
+```
 
-## Alcance
-Simulación UX/UI; no procesa pagos ni pedidos reales, no conecta Firebase ni WhatsApp real. Los datos, precios y estados son de prueba.
+| Entorno local | Entrada |
+| --- | --- |
+| Home React | http://localhost:3000/ |
+| Design Lab React | http://localhost:3000/lab/ |
+| Prototipos y administración HTML | http://localhost:3000/design-lab/index.html |
+| Brand Studio | http://localhost:3000/brand-studio/index.html |
+| Storybook | `npm run storybook`, http://localhost:6006/ |
 
-Las iteraciones deben preservar los flujos existentes y quedar versionadas en Git.
+Requiere Node 24 recomendado (mínimo 22.12). El prototipo original sigue disponible abriendo `index.html` y `admin.html` directamente o sirviéndolos por HTTP. La simulación cliente/admin comparte estado local del navegador cuando usan el mismo origen. Los pedidos, stock, comprobantes y pagos son demostrativos.
 
-## V6 — ampliación funcional
-- Corrección de aprobación de pagos y espacio bajo la navegación fija.
-- Validación de stock al comprar, reserva al registrar pedidos y liberación al cancelar.
-- Recuperación de transferencias sin comprobante, incidencias de entrega, reembolsos y resumen de compra.
-- Pantalla de confirmación de edad disponible en laboratorio; confirmación obligatoria en checkout.
-- Pruebas manuales pendientes en Chrome. No se implementaron servicios reales.
+- [QUICKSTART para VS Code](QUICKSTART.md)
+- [Auditoría y rutas](docs/auditoria-inicial.md)
+- [Arquitectura](docs/arquitectura.md)
+- [Guía práctica en VS Code](docs/vscode.md)
+- [Deployment](docs/deployment.md)
+- [Validación](docs/validacion.md)
+- [Foundations](design-system/foundations/README.md)
+- [Referencias](design-system/references/README.md)

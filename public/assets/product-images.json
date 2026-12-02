@@ -1,0 +1,12 @@
+{
+  "heineken": {
+    "name": "Heineken",
+    "placeholder": { "glass": "#217b36", "label": "#e3eddb" },
+    "photo": null
+  },
+  "brahma": {
+    "name": "Brahma",
+    "placeholder": { "glass": "#a84b17", "label": "#e32c24" },
+    "photo": null
+  }
+}

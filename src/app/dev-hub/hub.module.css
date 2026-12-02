@@ -1,0 +1,108 @@
+.page {
+  min-width: 0;
+  padding-bottom: 3rem;
+}
+
+.page a {
+  color: var(--color-accent);
+}
+
+.page h1 {
+  margin-block-start: 1rem;
+}
+
+.page section {
+  scroll-margin-block-start: 1rem;
+}
+
+.entries {
+  display: grid;
+  gap: var(--space-small);
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  padding: 12px;
+  border: 1px solid var(--color-tile-border);
+  border-radius: var(--radius-tile);
+  background: var(--color-tile-surface);
+}
+
+.entry h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.entry p {
+  margin: 4px 0 0;
+}
+
+.url,
+.command,
+.source {
+  overflow-wrap: anywhere;
+}
+
+.commands {
+  display: grid;
+  gap: var(--space-small);
+  margin-block: 12px;
+}
+
+.copyRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-small);
+  align-items: center;
+}
+
+.command {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px;
+  font:
+    0.85rem/1.5 ui-monospace,
+    monospace;
+}
+
+.copyButton {
+  min-height: 44px;
+  border: 1px solid var(--color-tile-border);
+  border-radius: 13px;
+  padding: 8px 12px;
+  color: var(--color-accent);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.status {
+  margin: 4px 0 0;
+  color: var(--color-text);
+}
+
+.document {
+  margin-block: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-tile-border);
+  border-radius: 13px;
+}
+
+.document summary {
+  padding: 6px 0;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.document summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.source {
+  padding: 8px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  background: var(--color-canvas);
+}

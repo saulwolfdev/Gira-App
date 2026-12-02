@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>GIRA · Design Lab</title>
+  <link rel="stylesheet" href="../tokens.generated.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--color-text, #f7f7f5);
+      background: var(--color-surface, #0c0f0e);
+      font: 1rem/1.5 var(--font-body, system-ui, sans-serif);
+    }
+    main { width: min(100%, 480px); margin: auto; padding: 32px 20px; }
+    h1 { margin: 0; font-size: 2rem; line-height: 1.06; }
+    p { color: var(--color-muted, #a9aeaa); }
+    ul { display: grid; gap: 8px; padding: 0; list-style: none; }
+    a {
+      display: block;
+      padding: 16px;
+      border: 1px solid #2d342f;
+      border-radius: 20px;
+      color: var(--color-accent, #caff00);
+    }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Design Lab</h1>
+    <p>Prototipos y exploraciones de GIRA.</p>
+    <nav aria-label="Entornos">
+      <ul>
+        <li><a href="./cliente.html">Prototipo cliente · HTML</a></li>
+        <li><a href="./admin.html">Administración simulada · HTML</a></li>
+        <li><a href="../lab/">Exploraciones · React</a></li>
+        <li><a href="../brand-studio/index.html">Brand Studio</a></li>
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>
