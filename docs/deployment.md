@@ -79,8 +79,8 @@ La ruta de evaluación es http://127.0.0.1:4173/. El build sincroniza los tokens
 | `/workflow/` | Mapa navegable de escenarios comerciales. |
 | `/dev-hub/` | Central de accesos y descarga de tokens. |
 
-`/index.html` redirige al cliente HTML. `/react/*` conserva el acceso a la ruta equivalente en la raíz. Las reglas de Netlify salen del mismo mapa que usa la preview local. El contexto **Deploy Preview** usa `ecosystem/`. La configuración de producción conserva su salida anterior hasta validar y autorizar el cambio de raíz.
+`/index.html` redirige al cliente HTML. `/react/*` conserva el acceso a la ruta equivalente en la raíz. Las reglas de Netlify salen del mismo mapa que usa la preview local. El contexto **Deploy Preview** usa `ecosystem/`. La rama de producción `main` usa también `ecosystem/`. Cada push aprobado a `main` dispara el build y la publicación automática de Netlify. Los Deploy Previews conservan su URL independiente.
 
 Para generar un [borrador manual de Netlify](#borrador-manual-en-netlify) con V3, seguí el mismo procedimiento con `npm run build:ecosystem` y `--dir ecosystem`. La separación permite validar rutas antes de solicitar publicación de producción.
 
-El catálogo temporal de la versión pública está en [gira-app.netlify.app/storybook/](https://gira-app.netlify.app/storybook/). Se incorporó mediante un deploy manual de Netlify que conservó el manifiesto de los archivos ya publicados. El siguiente deploy automático del sitio estable puede reemplazarlo. El paquete V3 incluye el catálogo en esa ruta cuando su compilación termina correctamente.
+El catálogo público se sirve en [gira-app.netlify.app/storybook/](https://gira-app.netlify.app/storybook/). El paquete V3 lo incluye cuando su compilación termina correctamente. Para recuperar una publicación anterior, usar el historial de deploys de Netlify y confirmar el ID antes de restaurarlo.

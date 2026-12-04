@@ -158,7 +158,7 @@ export default function DeveloperHubPage() {
               title: "Storybook público",
               href: "https://gira-app.netlify.app/storybook/",
               description:
-                "Publicación temporal del catálogo en el dominio GIRA.",
+                "Catálogo de componentes en el dominio público de GIRA.",
             },
             {
               title: "GitHub",
