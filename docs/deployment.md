@@ -5,6 +5,8 @@
 | Uso | Prototipo original | Next local | Netlify Deploy Preview |
 | --- | --- | --- | --- |
 | Home React | — | `/` | `/react/` |
+| Catálogo, combos y carrito React | — | `/productos/`, `/combos/`, `/carrito/` | Mismas rutas con prefijo `/react` |
+| Detalle y selector de packs | — | `/producto/brahma/` y otros productos del catálogo | Mismas rutas con prefijo `/react` |
 | Developer Hub | — | `/dev-hub/` | `/react/dev-hub/` |
 | Design System | — | `/dev-hub/design-system/` | `/react/dev-hub/design-system/` |
 | Image Lab | — | `/lab/images/` | `/react/lab/images/` |

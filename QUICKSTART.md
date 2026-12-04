@@ -16,6 +16,7 @@ Para reinstalar exactamente el lockfile, usá `npm ci`. El comando combinado pre
 | Entorno | URL o entrada |
 | --- | --- |
 | Home React | [127.0.0.1:3000](http://127.0.0.1:3000/) |
+| Catálogo, combos y carrito | [Productos](http://127.0.0.1:3000/productos/) · [Combos](http://127.0.0.1:3000/combos/) · [Carrito](http://127.0.0.1:3000/carrito/) |
 | Developer Hub | [127.0.0.1:3000/dev-hub/](http://127.0.0.1:3000/dev-hub/) |
 | Design System | [127.0.0.1:3000/dev-hub/design-system/](http://127.0.0.1:3000/dev-hub/design-system/) |
 | Design Lab e Image Lab | [Design Lab](http://127.0.0.1:3000/lab/) · [Image Lab](http://127.0.0.1:3000/lab/images/) |

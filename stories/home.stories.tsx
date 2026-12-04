@@ -17,3 +17,4 @@ const meta = {
 
 export default meta;
 export const Demo: StoryObj<typeof meta> = {};
+export const SinArte: StoryObj<typeof meta> = { args: { showArtwork: false } };

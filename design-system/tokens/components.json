@@ -54,5 +54,11 @@
       "$type": "dimension",
       "$value": "{size.px150}"
     }
+  },
+  "size": {
+    "control": {
+      "$type": "dimension",
+      "$value": "{size.px44}"
+    }
   }
 }

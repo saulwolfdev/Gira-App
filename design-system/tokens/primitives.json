@@ -51,6 +51,50 @@
     "heroShadow": {
       "$type": "color",
       "$value": "#b9ff0040"
+    },
+    "carbon": {
+      "$type": "color",
+      "$value": "#090c0f"
+    },
+    "charcoal": {
+      "$type": "color",
+      "$value": "#111518"
+    },
+    "graphite": {
+      "$type": "color",
+      "$value": "#1b2024"
+    },
+    "paperWhite": {
+      "$type": "color",
+      "$value": "#f7f7f7"
+    },
+    "steel": {
+      "$type": "color",
+      "$value": "#a5a8ac"
+    },
+    "ash": {
+      "$type": "color",
+      "$value": "#858b91"
+    },
+    "limeTint": {
+      "$type": "color",
+      "$value": "#283617"
+    },
+    "white12": {
+      "$type": "color",
+      "$value": "#ffffff1f"
+    },
+    "shadowSoft": {
+      "$type": "color",
+      "$value": "#00000033"
+    },
+    "shadowContact": {
+      "$type": "color",
+      "$value": "#00000080"
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "#090c0fcc"
     }
   },
   "size": {
@@ -221,10 +265,52 @@
         "value": 700,
         "unit": "px"
       }
+    },
+    "px11": {
+      "$type": "dimension",
+      "$value": {
+        "value": 11,
+        "unit": "px"
+      }
+    },
+    "px40": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "px44": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      }
+    },
+    "px48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "px64": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "px999": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      }
     }
   },
   "type": {
-    "body": {
+    "bodyFamily": {
       "$type": "fontFamily",
       "$value": ["system-ui", "sans-serif"]
     },
@@ -242,6 +328,18 @@
     "bodyLine": {
       "$type": "number",
       "$value": 1.5
+    },
+    "displayHeavy": {
+      "$type": "fontWeight",
+      "$value": 800
+    },
+    "displayLine": {
+      "$type": "number",
+      "$value": 1.04
+    },
+    "headingLine": {
+      "$type": "number",
+      "$value": 1.14
     }
   }
 }

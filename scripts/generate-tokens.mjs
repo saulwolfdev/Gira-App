@@ -8,7 +8,10 @@ const aliasPattern = /^\{([^{}]+)\}$/;
 
 function collect(group, prefix, tokens) {
   for (const [name, value] of Object.entries(group)) {
-    if (!/^[a-z][a-z\d-]*$/i.test(name))
+    if (
+      !/^[a-z][a-z\d-]*$/i.test(name) &&
+      !(prefix.length && /^\d+$/.test(name))
+    )
       throw new Error("Nombre de token inválido: " + name);
     const path = [...prefix, name];
     if (Object.hasOwn(value, "$value")) {
@@ -19,6 +22,10 @@ function collect(group, prefix, tokens) {
       collect(value, path, tokens);
     }
   }
+}
+
+function formatEffect(value, colorReference) {
+  return value.replaceAll(/\{([^{}]+)\}/g, (_, key) => colorReference(key));
 }
 
 export function resolveToken(key, tokens, trail = []) {
@@ -52,6 +59,15 @@ export function resolveToken(key, tokens, trail = []) {
       )
         return value.value + value.unit;
       break;
+    case "duration":
+      if (
+        value &&
+        Number.isFinite(value.value) &&
+        value.value >= 0 &&
+        value.unit === "ms"
+      )
+        return value.value + value.unit;
+      break;
     case "fontFamily":
       if (
         Array.isArray(value) &&
@@ -71,6 +87,21 @@ export function resolveToken(key, tokens, trail = []) {
       break;
     case "number":
       if (Number.isFinite(value)) return String(value);
+      break;
+    case "gradient":
+    case "shadow":
+      if (typeof value === "string" && !/[;\r\n]/.test(value)) {
+        const effect = formatEffect(value, (name) => {
+          if (tokens.get(name)?.$type !== "color")
+            throw new Error("El efecto " + key + " requiere un color: " + name);
+          return resolveToken(name, tokens, [...trail, key]);
+        });
+        const valid =
+          token.$type === "gradient"
+            ? /^(?:linear|radial)-gradient\(.+\)$/.test(effect)
+            : /^-?\d/.test(effect);
+        if (valid && !/[{}]/.test(effect)) return effect;
+      }
       break;
   }
   throw new Error("Valor inválido para " + key + " (" + token.$type + ")");
@@ -146,10 +177,16 @@ export async function generateTokens() {
     const name = cssName(key);
     if (names.has(name)) throw new Error("Nombre CSS duplicado: " + name);
     names.add(name);
-    const alias = String(tokens.get(key).$value).match(aliasPattern);
-    const value =
-      alias && publicKeys.includes(alias[1])
-        ? "var(" + cssName(alias[1]) + ")"
+    const token = tokens.get(key);
+    const alias = String(token.$value).match(aliasPattern);
+    const cssReference = (reference) =>
+      publicKeys.includes(reference)
+        ? "var(" + cssName(reference) + ")"
+        : resolveToken(reference, tokens);
+    const value = alias
+      ? cssReference(alias[1])
+      : ["gradient", "shadow"].includes(token.$type)
+        ? formatEffect(token.$value, cssReference)
         : resolveToken(key, tokens);
     return "  " + name + ": " + value + ";";
   });

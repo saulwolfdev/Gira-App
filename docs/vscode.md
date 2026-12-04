@@ -29,7 +29,7 @@
 | `src/app/page.tsx` | Entrada de la Home en el App Router. |
 | `src/app/layout.tsx` | Idioma, metadatos y estilos compartidos. |
 | `src/features/home/home.tsx` | Composición de Home, copy y destinos de compra. |
-| `src/features/home/home-navigation.tsx` | Encabezado, navegación inferior y accesos al demo. |
+| `src/features/home/store-shell.tsx` | Encabezado, navegación inferior y accesos al demo. |
 | `src/features/home/products.ts` | Datos mock de los packs destacados. |
 | `src/components/ui/action-link.tsx`, `icon.tsx`, `product-image.tsx`, `bottle.tsx` | Acción de navegación, iconos y arte reutilizable de botella. |
 | `src/components/composite/home-hero.tsx`, `product-card.tsx` | Composiciones del hero y de las tarjetas de pack. |
@@ -46,7 +46,7 @@ Las decisiones de los fundamentos se traducen primero en valores primitivos en `
 | --- | --- |
 | Color | En `primitives.json`, cambiá `palette.lime.$value` de `#caff00` a `#d4ff28` y observá controles, logo y Brand Studio. `color.accent` referencia ese valor. |
 | Padding | En `components.json`, cambiá `space.hero-inline.$value` de `{size.px16}` a `{size.px20}`. `--space-hero-inline` aumenta el padding horizontal del hero React de 16 a 20 píxeles. |
-| Tipografía | En `primitives.json`, cambiá temporalmente `type.body.$value` de `["system-ui", "sans-serif"]` a `["Georgia", "serif"]`. `--font-body` actualiza la Home y la vista de marca. Restaurá los valores originales al terminar el ejercicio. |
+| Tipografía | En `primitives.json`, cambiá temporalmente `type.bodyFamily.$value` de `["system-ui", "sans-serif"]` a `["Georgia", "serif"]`. `--font-body` actualiza la Home y la vista de marca. Restaurá los valores originales al terminar el ejercicio. |
 | Componente | En `src/features/home/home.tsx`, cambiá `Explorar combos` por `Ver combos`. El texto cambia en la Home; la apariencia y semántica se definen en `src/components/ui/action-link.tsx`. Si cambiás la pieza compartida, revisá también `stories/action-link.stories.tsx`. |
 
 En `globals.css`, el bloque `@theme inline` conecta `--color-accent` a `--color-primary`. Una pieza puede usar la clase `bg-primary text-primary-foreground` para consumir esa pareja. Esa convención permite integrar componentes compatibles con shadcn/ui cuando el producto necesite alguno.
@@ -71,3 +71,11 @@ En `globals.css`, el bloque `@theme inline` conecta `--color-accent` a `--color-
 - **Firebase.** Con el proyecto Firebase autorizado, copiá `.env.example` a `.env.local` y completá los valores web de la app registrada. Reiniciá `npm run dev`. `src/lib/firebase/client.ts` inicializa el SDK a demanda con los campos mínimos y devuelve `null` en el servidor o si falta configuración. La Home y los simuladores usan datos mock. Nunca copies una clave de servicio ni uses variables `NEXT_PUBLIC_` para secretos. Antes de conectar pedidos, definí autenticación y reglas del backend y comprobá permisos por rol. [Firebase · Configuración web](https://firebase.google.com/docs/web/setup)
 - **Git.** Consultá `git status --short` y `git diff` antes y después de editar. Para practicar en una rama propia, usá `git switch -c codex/mi-iteracion`. Cuando el cambio esté revisado, la autorización vigente determina si corresponde crear el commit, subirlo o abrir el PR. El [baseline](auditoria-inicial.md#recuperación) se puede abrir en otra carpeta para comparar.
 - **Preview y deployment.** Ejecutá lint, typecheck, pruebas y build, y después `npm run build:preview`. Revisá la [guía de deployment](deployment.md) para servir el resultado en local o preparar un Deploy Preview de GitHub/Netlify con autorización. El build de Storybook se puede revisar y compartir de forma independiente.
+
+## Construir una pantalla comercial
+
+`src/features/home/store-shell.tsx` compone el encabezado y la navegación compartidos. Las rutas `src/app/productos/`, `src/app/combos/`, `src/app/producto/` y `src/app/carrito/` usan ese shell con los componentes de `src/features/commerce/`. Para agregar una pantalla del mismo estilo, importá `StoreShell`, pasale el `basePath` y seleccioná el destino activo. Conservar un solo `h1` y un nombre accesible en cada acción.
+
+La Home usa una variante `store` de `ProductCard` y un `ProductImage` de campaña. Las stories `Demo` y `SinArte` muestran la misma Home con y sin imágenes. Para una variante nueva, agregá la prop al componente real, aplicá clases o atributos en ese archivo y declarala en su story.
+
+Los roles comerciales nacen en `design-system/tokens/semantic.json`. Por ejemplo, `color.commerce-canvas` se convierte en `--color-commerce-canvas`. `src/styles/store.css` usa la variable en el fondo de tienda, y la story de Foundations lee esa misma variable. `globals.css` conserva el puente Tailwind para `bg-primary`, `text-primary-foreground` y los estilos existentes. Ejecutá `npm run tokens:generate` si el observador está detenido.

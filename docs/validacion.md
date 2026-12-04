@@ -59,3 +59,23 @@ Chrome renderizó la Home de demostración, la tarjeta sin stock y la variante s
 Las capturas de esta iteración se guardaron en `test-results/iteracion-02/`.
 
 **Netlify · PASS.** El [borrador de Iteración 02](https://6b107a319dcb2d27bace1bc0--gira-app.netlify.app/react/dev-hub/) respondió en las once rutas probadas y sirvió el registro de imágenes. Chrome en modo móvil verificó que el contenido renderizara sin errores de consola ni desborde horizontal. El deploy activo de producción conservó el ID `6b0e35b710dcdd7aef4176cb` antes y después de crear el borrador.
+
+## Product UI de alta fidelidad
+
+La Home React toma la composición de la referencia oscura. Usa carbón, superficies en capas, lima y jerarquía editorial. Conserva tipografía de sistema y añade inclinación en el titular. Las nueve capturas viven en `design-system/references/visual/`; sus usos están documentados en `design-system/references/art-direction.md`.
+
+| Recorrido | Estado |
+| --- | --- |
+| Home, catálogo, combos, detalle, packs y carrito | React. Los precios, el stock inicial y la retornabilidad coinciden con V7. |
+| Dirección, cobertura, revisión, transferencia, comprobante, confirmación y seguimiento | Simulador HTML. El carrito y la zona elegida se comparten en la misma pestaña y origen. El comprobante de prueba queda pendiente de validación. |
+| Administración, cuenta y escenarios UX | Simulador HTML. |
+| Firebase | Configuración disponible para una integración futura. |
+| Fotografías | SVG provisionales registrados para seis productos. Pendientes WebP o PNG aprobados con fondo transparente. |
+
+- PASS en Chrome: Home, catálogo, combos, detalle y carrito a 320, 360, 390, 430, 768 y 1280 px, sin desborde horizontal ni errores de consola en el recorrido verificado.
+- PASS en Chrome: foco visible, diálogo de zona con Escape y retorno de foco, Brahma x6 a $34.000, persistencia de zona y carrito, validación de cobertura, comprobante ficticio y seguimiento con pago pendiente.
+- PASS en Storybook: Home sin arte, foundations visuales, selección por teclado y movimiento reducido en las muestras verificadas.
+- PASS en generación de tokens, ESLint, TypeScript, siete pruebas, builds de preview y Storybook. Los HTML, JS y CSS históricos conservan su contenido. La preview sirve también `/studio/` y `/design-system/`.
+- Capturas en `test-results/high-fidelity/`: Home anterior, Home nueva y Home sin arte. La preview se ejecutó localmente.
+- PASS adicional: filtros de ofertas, vacío de búsqueda y compra deshabilitada para Miller sin stock. Axe no reportó infracciones en el análisis automatizado de las cinco vistas comerciales a 390 px. Se comprobó el selector de packs y el estado sin stock con los componentes reales en Storybook.
+- PASS en `npm run build`, `npm run dev:all` (arranque y reutilización) y `npm run preview`. La salida de Storybook incluye advertencias no bloqueantes de Vite sobre bundles y directivas de Next.

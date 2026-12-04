@@ -1,19 +1,20 @@
-import { productArtwork } from "../products/product-artwork";
+import { packPrice, products, type Product } from "../commerce/catalog";
 
-// Datos mock de los dos packs destacados en la Home HTML V7.
+function featuredPack(product: Product) {
+  return {
+    id: product.id,
+    name: product.name,
+    image: product.slug,
+    price: packPrice(product, 3),
+    packSize: 3,
+  };
+}
+
 export const featuredProducts = [
-  {
-    id: 0,
-    name: productArtwork.heineken.name,
-    image: "heineken",
-    price: 24000,
-    packSize: 3,
-  },
-  {
-    id: 1,
-    name: productArtwork.brahma.name,
-    image: "brahma",
-    price: 18000,
-    packSize: 3,
-  },
+  featuredPack(products[0]),
+  featuredPack(products[1]),
+] as const;
+export const moreProducts = [
+  featuredPack(products[0]),
+  featuredPack(products[4]),
 ] as const;

@@ -22,3 +22,10 @@ await Promise.all(
     (file) => copyFile(file, "preview/" + file),
   ),
 );
+await cp("studio", "preview/studio", { recursive: true });
+await mkdir("preview/design-system", { recursive: true });
+await Promise.all(
+  ["index.html", "tokens.json", "HANDOFF.md"].map((name) =>
+    copyFile("design-system/" + name, "preview/design-system/" + name),
+  ),
+);

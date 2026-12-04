@@ -1,37 +1,99 @@
-import { HomeHero } from "../../components/composite/home-hero";
+import { Icon } from "../../components/ui/icon";
+import { ProductImage } from "../../components/ui/product-image";
 import { ProductCard } from "../../components/composite/product-card";
-import { ActionLink } from "../../components/ui/action-link";
-import { HomeNavigation } from "./home-navigation";
-import { featuredProducts } from "./products";
+import { LocationSelector } from "./store-controls";
+import { StoreShell } from "./store-shell";
+import { featuredProducts, moreProducts } from "./products";
 
-export function Home({ basePath }: { basePath: string }) {
-  const clientUrl = basePath + "/design-lab/cliente.html";
+const featured = featuredProducts[1];
+const money = new Intl.NumberFormat("es-AR");
 
+export function Home({
+  basePath,
+  showArtwork = true,
+}: {
+  basePath: string;
+  showArtwork?: boolean;
+}) {
   return (
-    <>
-      <HomeNavigation basePath={basePath}>
-        <main>
-          <div className="row">
-            <span className="tag">Delivery nocturno</span>
-            <span className="status">● Demo · 00–04</span>
+    <StoreShell basePath={basePath} active="home">
+      <LocationSelector />
+      <section
+        className="store-hero"
+        aria-labelledby="featured-title"
+        data-artwork={showArtwork}
+      >
+        <div className="store-hero-copy">
+          <p className="store-eyebrow">Delivery nocturno</p>
+          <h1 id="featured-title">
+            Brahma <span>Chopp</span>
+          </h1>
+          <p className="store-hero-pack">Pack x{featured.packSize} · 1 litro</p>
+          <p className="store-hero-price">${money.format(featured.price)}</p>
+          <a className="store-primary" href={basePath + "/producto/brahma/"}>
+            Elegir pack <Icon name="forward" />
+          </a>
+        </div>
+        {showArtwork && (
+          <div className="store-hero-art">
+            <ProductImage
+              product={featured.image}
+              basePath={basePath}
+              context="campaign"
+              alt=""
+            />
           </div>
-          <HomeHero product={featuredProducts[0]} basePath={basePath} />
-          <ActionLink href={clientUrl + "?view=catalog"}>
-            Explorar combos
-          </ActionLink>
-          <h2>Los más elegidos</h2>
-          <div className="tiles">
-            {featuredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                basePath={basePath}
-                href={clientUrl + "?view=product&product=" + product.id}
-              />
-            ))}
-          </div>
-        </main>
-      </HomeNavigation>
-    </>
+        )}
+      </section>
+
+      <div className="store-shortcuts" aria-label="Combos y ofertas">
+        <a href={basePath + "/combos/"}>
+          <Icon name="box" />
+          <span>
+            <strong>Combos</strong>
+            <small>Packs de 3, 6 y 12</small>
+          </span>
+          <Icon name="forward" />
+        </a>
+        <a href={basePath + "/combos/?ofertas=1"}>
+          <Icon name="tag" />
+          <span>
+            <strong>Ofertas</strong>
+            <small>Packs con descuento</small>
+          </span>
+          <Icon name="forward" />
+        </a>
+      </div>
+
+      <section aria-labelledby="featured-products">
+        <div className="store-section-heading">
+          <h2 id="featured-products">Más bebidas</h2>
+          <a href={basePath + "/productos/"}>
+            Ver todas <Icon name="forward" />
+          </a>
+        </div>
+        <div className="store-featured-grid">
+          {moreProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              basePath={basePath}
+              variant="store"
+              showArtwork={showArtwork}
+              href={basePath + "/producto/" + product.image + "/"}
+            />
+          ))}
+        </div>
+      </section>
+      <p className="store-service">
+        <Icon name="clock" /> Delivery de 00:00 a 04:00 · Simulación
+      </p>
+      <a
+        className="store-prototype"
+        href={basePath + "/design-lab/cliente.html?view=home&lab=1"}
+      >
+        Abrir simulador HTML
+      </a>
+    </StoreShell>
   );
 }

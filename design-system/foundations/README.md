@@ -1,16 +1,32 @@
 # Foundations de GIRA
 
-La referencia inicial es la Home HTML V7 del commit `5d37b1c`. Los valores migrados al JSON se nombran por intención. El resto de medidas específicas permanece en la proyección de `styles.css` hasta que exista otra pantalla que justifique compartirlas.
+La capa comercial React usa carbón, superficies tenues y lima como acento. La Home HTML V7 continúa como referencia funcional del simulador. Sus valores de compatibilidad siguen en los mismos JSON, junto con los roles comerciales.
 
-| Fundación | Valores observados y uso |
-| --- | --- |
-| Color | Lienzo `#090c0b`, superficie `#0c0f0e`, texto `#f7f7f5`, secundario `#a9aeaa`. Reservar el lima `#caff00` para acción principal, foco, precio y estado activo. Texto oscuro sobre lima. |
-| Tipografía | `system-ui, sans-serif` a 15 px. Cuerpo con línea 1.5. Marca de 36 px, inclinada, peso 950 y tracking −2 px. Titular del hero de 36 px, 1.06 e inclinado. Títulos secundarios de 20 px, etiquetas de 11–12 px. |
-| Espaciado | El mock usa 2 px para marcas, 4/6/8 px para separaciones pequeñas, 12–22 px para gutters y padding, y 24/32 px en proporciones y radios. Conservar las medidas de contexto, como el offset de 14 px del hero. |
-| Layout | Columna de hasta 480 px centrada. Gutter de 20 px y 12 px hasta 360 px. Dos columnas iguales para destacados, gap de 12 px. Un borde delimita la columna desde 700 px. |
-| Arte | SVG original de botella con viewBox 150 × 320. Hero de al menos 320 px, botella de 135 × 275 px y área de arte en tarjetas de 150 px. Conservar la composición. El arte SVG es provisional y la fotografía final sigue la [dirección de arte](imagery.md). |
-| Superficie | Radios de 24 px en el hero, 22 px en tarjetas, 28 px en acciones y 32 px en el dock. Bordes de 1 px y gradientes radiales discretos. La elevación se concentra en botellas y el arco del hero. |
-| Interacción | Enlaces para destinos, botones para acciones locales. Estado activo por color y subrayado en el dock, foco visible de 2 px con offset, textos explícitos para stock. |
-| Responsive y motion | Evitar desbordes a 320 px y contemplar safe area bajo el dock. La Home no tiene animaciones. El dock es fijo y el encabezado sticky, con capas separadas. |
+## Color y superficies
 
-El generador sustituye valores seleccionados de la hoja del prototipo por variables durante el build. Los JSON editables están en `design-system/tokens/`. Los CSS generados no se editan a mano. El mock mantiene su CSS canónico. Para cambios visuales aprobados, revisar React, Storybook, Brand Studio y la referencia HTML según el consumidor afectado.
+| Rol comercial | Token | Uso |
+| --- | --- | --- |
+| Lienzo | `--color-commerce-canvas` | Fondo de página. |
+| Superficie y superficie elevada | `--color-commerce-surface`, `--color-commerce-raised` | Tarjetas, encabezado y controles agrupados. |
+| Marca | `--color-accent`, `--color-on-accent` | Acción primaria, precio o foco. Texto oscuro sobre lima. |
+| Selección | `--color-commerce-subtle` | Fondo de selección con etiqueta y borde visibles. |
+| Texto principal, secundario y atenuado | `--color-commerce-text`, `--color-commerce-secondary`, `--color-commerce-muted` | Nombre y acción, contexto, metadatos. Sobre la superficie de selección usar texto principal o secundario. |
+| Borde y overlay | `--color-commerce-border`, `--color-commerce-overlay` | Divisiones tenues y velo detrás de una superficie modal. |
+
+En los sólidos, el texto principal sobre lienzo llega a 18,30:1, texto secundario sobre selección a 5,40:1, texto atenuado sobre superficie elevada a 4,77:1 y texto oscuro sobre lima a 15,88:1. El texto atenuado sobre selección llega a 3,74:1 y queda fuera de los pares admitidos para texto normal. Revisar también el punto más luminoso detrás del texto cuando el fondo tenga gradientes. El borde tenue delimita superficies decorativas y el foco usa un indicador lima de 2 px con separación. [WCAG 2.2, contraste mínimo](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+
+`--gradient-commerce-surface` sostiene la profundidad base. Los halos `--gradient-commerce-ambient` y `--gradient-commerce-product` viven en capas decorativas separadas del contenido y del estado seleccionado. El gradiente `--gradient-commerce-selected` acompaña al indicador funcional y `--gradient-commerce-action` resalta la acción primaria. Reservar `--shadow-commerce-soft` para elevación y `--shadow-commerce-contact` para el área de contacto de la botella. La fotografía, el halo y la sombra son capas independientes. [Guía de imágenes](imagery.md)
+
+## Tipografía, ritmo y movimiento
+
+- **Familia.** Se mantiene `system-ui` para títulos e interfaz por su legibilidad, disponibilidad local y ausencia de una descarga extra. Manrope e Inter se evaluaron como candidatos para jerarquías separadas. El titular comercial usa peso 800, interlineado 1,04 e inclinación editorial. Los subtítulos usan el interlineado de encabezado de 1,14 y el cuerpo conserva 1,5.
+- **Escala.** Display XL 48 px, Display 40 px, H1 32 px, H2 24 px, H3 20 px, cuerpo 16 px, cuerpo pequeño 14 px, etiqueta 12 px y caption 11 px. Los roles `--type-*` permiten adaptar el tamaño al ancho disponible. Reservar el tracking compacto para titulares y precios.
+- **Ritmo.** La escala `--space-*` usa 2, 4, 6, 8, 12, 16, 24, 32, 48 y 64 px. Los radios `--radius-*` son 8, 12, 16, 20, 24, 32 px y full. Usar radios moderados en bloques y full en controles de selección. Las acciones primarias y los iconos interactivos tienen como referencia `--size-control` de 44 px.
+- **Grilla y navegación.** Una columna cuando el espacio táctil o la lectura lo requieran, rejillas fluidas a mayor ancho y safe area real bajo el dock. Mantener el halo o arte desbordado dentro de su contenedor de composición.
+- **Movimiento.** `--motion-fast` vale 140 ms para respuesta de control y `--motion-standard` 220 ms para cambios de superficie. Las transiciones de carácter decorativo se desactivan con `prefers-reduced-motion`.
+
+## Cadena de consumo
+
+Los archivos editables de React están en `design-system/tokens/`. Los primitivos describen valores, los semánticos describen roles y `components.json` contiene medidas de componentes. `npm run tokens:generate` proyecta estos roles a CSS para Tailwind, la aplicación, Storybook y el laboratorio. Los CSS generados se regeneran desde JSON. El Studio HTML conserva su contrato de arte histórico en sus archivos existentes.
+
+En Storybook, **GIRA / Foundations / Comercio** permite recorrer la paleta, la escala tipográfica, los efectos y el ritmo. Al variar un JSON, regenerar y verificar las pantallas que consumen ese rol.

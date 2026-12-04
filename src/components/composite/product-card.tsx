@@ -11,6 +11,8 @@ interface ProductCardProps {
   href: string;
   basePath?: string;
   available?: boolean;
+  variant?: "lab" | "store";
+  showArtwork?: boolean;
 }
 
 const numberFormat = new Intl.NumberFormat("es-AR");
@@ -20,7 +22,32 @@ export function ProductCard({
   href,
   basePath,
   available = true,
+  variant = "lab",
+  showArtwork = true,
 }: ProductCardProps) {
+  if (variant === "store") {
+    return (
+      <a className="store-feature-card" href={href}>
+        {showArtwork && (
+          <div className="store-feature-art">
+            <ProductImage
+              product={product.image}
+              context="card"
+              basePath={basePath}
+              alt=""
+            />
+          </div>
+        )}
+        <span>
+          <strong>{product.name}</strong>
+          <small>{available ? "Pack x" + product.packSize : "Sin stock"}</small>
+          <span className="store-feature-card-price">
+            ${numberFormat.format(product.price)}
+          </span>
+        </span>
+      </a>
+    );
+  }
   return (
     <a className="tile" href={href}>
       <div className="art">

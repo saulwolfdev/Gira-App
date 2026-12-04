@@ -1,12 +1,50 @@
 {
   "heineken": {
     "name": "Heineken",
-    "placeholder": { "glass": "#217b36", "label": "#e3eddb" },
+    "placeholder": {
+      "glass": "#217b36",
+      "label": "#e3eddb"
+    },
     "photo": null
   },
   "brahma": {
     "name": "Brahma",
-    "placeholder": { "glass": "#a84b17", "label": "#e32c24" },
+    "placeholder": {
+      "glass": "#a84b17",
+      "label": "#e32c24"
+    },
+    "photo": null
+  },
+  "stella-artois": {
+    "name": "Stella Artois",
+    "placeholder": {
+      "glass": "#52672c",
+      "label": "#eee3c5"
+    },
+    "photo": null
+  },
+  "corona": {
+    "name": "Corona",
+    "placeholder": {
+      "glass": "#b58a25",
+      "label": "#f3e7c0"
+    },
+    "photo": null
+  },
+  "quilmes": {
+    "name": "Quilmes",
+    "placeholder": {
+      "glass": "#96651e",
+      "label": "#dddff0"
+    },
+    "photo": null
+  },
+  "miller": {
+    "name": "Miller",
+    "placeholder": {
+      "glass": "#805320",
+      "label": "#e4d6b7"
+    },
     "photo": null
   }
 }

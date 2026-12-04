@@ -5,7 +5,7 @@ import { servePreview } from "../scripts/static-server.mjs";
 
 const server = await servePreview({ port: 0, host: "127.0.0.1" });
 
-const artifacts = "test-results/home";
+const artifacts = "test-results/high-fidelity";
 await mkdir(artifacts, { recursive: true });
 
 const origin = "http://127.0.0.1:" + server.address().port;
@@ -26,89 +26,126 @@ try {
       errors.push(response.status() + " " + response.url());
   });
 
-  for (const width of [320, 390, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
-    const metrics = [];
-    for (const [name, path] of [
-      ["html", "/index.html"],
-      ["react", "/react/"],
-    ]) {
-      await page.goto(origin + path);
-      await page.locator(".tile").first().waitFor();
-      const layout = await page.evaluate(() => {
-        const rectangles = Object.fromEntries(
-          [
-            "header",
-            ".hero",
-            ".hero h1",
-            ".hero .bottle",
-            ".cta",
-            ".tiles",
-            "nav",
-          ].map((selector) => {
-            const { x, y, width, height } = document
-              .querySelector(selector)
-              .getBoundingClientRect();
-            return [selector, [x, y, width, height]];
-          }),
-        );
-        return {
-          rectangles,
-          pageWidth: document.documentElement.scrollWidth,
-          viewport: window.innerWidth,
-        };
-      });
-      assert.equal(
-        layout.pageWidth,
-        layout.viewport,
-        name + " desborda a " + width,
+  const storefront = [
+    "/react/",
+    "/react/productos/",
+    "/react/combos/",
+    "/react/producto/brahma/",
+    "/react/carrito/",
+  ];
+  for (const width of [320, 360, 390, 430, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const path of storefront) {
+      assert.equal((await page.goto(origin + path)).status(), 200, path);
+      await page.locator(".store-main").waitFor();
+      assert.ok(
+        await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth === innerWidth &&
+            [...document.querySelectorAll(".store-main > *")].every(
+              (node) => node.getBoundingClientRect().right <= innerWidth + 1,
+            ),
+        ),
+        path + " desborda a " + width,
       );
-      metrics.push(layout.rectangles);
-      if (width !== 320)
-        await page.screenshot({
-          path: artifacts + "/" + width + "-" + name + ".png",
-        });
-    }
-    console.log("Geometría", width, JSON.stringify(metrics));
-    for (const [selector, original] of Object.entries(metrics[0])) {
-      for (const [index, value] of original.entries()) {
-        assert.ok(
-          Math.abs(value - metrics[1][selector][index]) <= 2,
-          selector + " difiere a " + width,
-        );
-      }
     }
   }
 
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + "/react/");
+  await page.getByRole("heading", { name: "Brahma Chopp" }).waitFor();
+  await page.screenshot({
+    path: "test-results/high-fidelity/home-despues.png",
+    fullPage: true,
+  });
   await page.keyboard.press("Tab");
-  assert.equal(
-    await page.locator(":focus").getAttribute("aria-label"),
-    "Volver",
-  );
   assert.equal(
     await page
       .locator(":focus")
-      .evaluate((element) => getComputedStyle(element).outlineStyle),
+      .evaluate((node) => getComputedStyle(node).outlineStyle),
     "solid",
   );
-  await page.getByRole("link", { name: "Explorar combos" }).click();
-  await page.locator('[data-a="product:0"]').first().waitFor();
-  await page.goBack();
-  await page.getByRole("link", { name: /Brahma/ }).click();
-  assert.match(await page.locator("h1").innerText(), /Brahma/);
-  await page.getByRole("button", { name: "Continuar con envases" }).click();
-  await page.getByRole("button", { name: "Agregar al carrito" }).click();
-  assert.equal(await page.locator("h1").innerText(), "Mi carrito");
+
+  await page.getByRole("link", { name: /Ofertas/ }).click();
+  await page.locator(".commerce-combo").nth(2).waitFor({ state: "hidden" });
+  assert.equal(await page.locator(".commerce-combo").count(), 2);
+  assert.match(await page.locator("main").innerText(), /Brahma x6/);
+  await page.goto(origin + "/react/productos/#buscar");
+  const search = page.locator("#buscar");
+  await search.fill("sin resultados");
+  await page.getByText("No encontramos cervezas con ese nombre.").waitFor();
+  await search.fill("");
+  assert.equal(await page.locator(".commerce-card").count(), 6);
+  await page.goto(origin + "/react/producto/miller/");
+  assert.equal(
+    await page.getByRole("button", { name: "Agregar al carrito" }).isDisabled(),
+    true,
+  );
   await page.goto(origin + "/react/");
-  await page.getByRole("link", { name: "Carrito", exact: true }).click();
+
+  const location = page.getByRole("button", { name: /Elegí tu zona/ });
+  await location.click();
+  await page.getByRole("dialog").waitFor();
+  await page.keyboard.press("Escape");
+  await page.getByRole("dialog").waitFor({ state: "hidden" });
+  assert.equal(
+    await location.evaluate((node) => document.activeElement === node),
+    true,
+  );
+  await location.click();
+  await page.getByLabel("Zona de entrega").selectOption("Villa Ballester");
+  await page.getByRole("button", { name: "Guardar zona" }).click();
+  await page.getByRole("button", { name: /Villa Ballester/ }).waitFor();
+
+  await page.getByRole("link", { name: "Elegir pack" }).click();
+  await page.getByRole("radio", { name: /x6/ }).check();
+  await page.getByRole("button", { name: "Agregar al carrito" }).click();
+  if (!page.url().includes("/carrito/")) {
+    await page.getByRole("link", { name: /Carrito, 1 pack/ }).click();
+  }
+  await page.getByText("$34.000", { exact: true }).first().waitFor();
+  await page
+    .getByRole("link", { name: "Continuar al checkout de prueba" })
+    .click();
+  assert.equal(await page.locator("h1").innerText(), "Mi carrito");
   assert.match(await page.locator("main").innerText(), /Brahma/);
-  await page.goBack();
-  await page.getByRole("link", { name: /Laboratorio UX/ }).click();
+  await page.getByRole("button", { name: "Continuar con el pedido" }).click();
+  assert.equal(
+    await page.locator('select[data-field="zone"]').inputValue(),
+    "Villa Ballester",
+  );
+
+  await page.locator("#name").fill("Pedido de prueba");
+  await page.locator("#phone").fill("1123456789");
+  await page.locator("#address").fill("Av. de prueba 1500");
+  await page.locator("#adult").check();
+  await page.getByRole("button", { name: "Validar dirección" }).click();
+  await page
+    .getByRole("button", { name: "Ver resultado de validación" })
+    .click();
+  await page.getByRole("heading", { name: "¡Llegamos a tu zona!" }).waitFor();
+  await page.getByRole("button", { name: "Revisar pedido" }).click();
+  await page.getByRole("button", { name: "Elegir medio de pago" }).click();
+  await page.getByRole("button", { name: "Continuar", exact: true }).click();
+  await page.getByRole("button", { name: "Usar comprobante ficticio" }).click();
+  await page.getByRole("button", { name: "Enviar comprobante" }).click();
+  await page.getByText("Pago pendiente", { exact: true }).waitFor();
+  await page
+    .getByRole("button", { name: "Ver confirmación", exact: true })
+    .click();
+  await page
+    .getByText("Comprobante recibido · esperando validación del pago.")
+    .waitFor();
+
+  await page.goto(origin + "/react/");
+  await page.getByRole("link", { name: "Abrir simulador HTML" }).click();
   await page.locator("#jump").waitFor();
 
   for (const [path, selector] of [
     ["/", ".hero"],
     ["/admin.html", "main"],
+    ["/studio/", "body"],
+    ["/design-system/", "body"],
     ["/react/design-lab/admin.html", "main"],
     ["/react/design-lab/index.html", "a"],
     ["/react/lab/", ".hero"],
@@ -172,7 +209,7 @@ try {
 
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: rutas, teclado, consola, navegación y geometría comparada.",
+    "PASS: rutas, teclado, consola, navegación comercial y seis anchos.",
   );
 } finally {
   await browser?.close();
