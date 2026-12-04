@@ -50,3 +50,6 @@ type Story = StoryObj<typeof meta>;
 export const Visual: Story = {};
 export const Compacto: Story = { args: { variant: "compact" } };
 export const StockLimitado: Story = { args: { available: 6 } };
+
+export const Selected: Story = {};
+export const Disabled: Story = { args: { available: 0 } };

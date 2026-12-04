@@ -88,6 +88,23 @@
           max-height: 55vh;
         }
       }
+      .library-thumbnails {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-block: 8px;
+      }
+      .library-photo {
+        width: calc(50% - 4px);
+        display: grid;
+        justify-items: center;
+        padding: 4px;
+      }
+      .library-photo img {
+        width: 100%;
+        height: 90px;
+        object-fit: contain;
+      }
     </style>
   </head>
   <body>
@@ -126,8 +143,10 @@
         ><label for="registered-asset"
           >Fotografía aprobada en la biblioteca</label
         ><select id="registered-asset">
-          <option value="">Sin fotografía seleccionada</option></select
-        ><small id="library-status"></small
+          <option value="">Sin fotografía seleccionada</option>
+        </select>
+        <div id="library-thumbnails" class="library-thumbnails"></div>
+        <small id="library-status"></small
         ><label for="asset">Botella o imagen PNG</label
         ><input
           id="asset"
@@ -180,7 +199,15 @@
           min="10"
           max="100"
           value="100"
-        /><label for="crop">Recorte del producto</label
+        /><label for="rotation">Rotación del producto</label
+        ><input id="rotation" type="range" min="-45" max="45" value="0" /><label
+          for="product-layer"
+          >Orden del producto</label
+        ><select id="product-layer">
+          <option value="original">Original de plantilla</option>
+          <option value="front">Por delante de los textos</option>
+          <option value="back">Por detrás de los efectos</option></select
+        ><label for="crop">Recorte del producto</label
         ><input id="crop" type="range" min="0" max="35" value="0" /><label
           for="margin"
           >Margen de texto</label
@@ -214,7 +241,14 @@
             disabled
             aria-describedby="canva-status"
           >
-            Continuar en Canva</button
+            Continuar en Canva · PPTX editable</button
+          ><a
+            id="canva-reference"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+            >Abrir referencia Feed en Canva</a
+          >
           ><a href="../design-system/templates/brand-studio.json" download
             >Descargar contrato de plantillas</a
           >
@@ -233,6 +267,6 @@
         >
       </section>
     </main>
-    <script src="studio.js" defer></script>
+    <script src="studio.js" type="module"></script>
   </body>
 </html>

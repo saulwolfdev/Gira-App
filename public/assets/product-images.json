@@ -5,7 +5,35 @@
       "glass": "#217b36",
       "label": "#e3eddb"
     },
-    "photo": null
+    "photo": {
+      "src": "assets/products/heineken.png",
+      "optimizedSrc": "assets/products/heineken.webp",
+      "width": 768,
+      "height": 1024,
+      "alt": "Botella de Heineken con condensación",
+      "presentation": {
+        "position": "39% 50%",
+        "scale": 1,
+        "glow": "#a7cc29",
+        "fadeFoot": true
+      }
+    },
+    "id": "heineken",
+    "brand": "Heineken",
+    "packs": [
+      3,
+      6,
+      12
+    ],
+    "variants": [
+      "hero",
+      "card",
+      "detail",
+      "pack",
+      "thumbnail",
+      "cart",
+      "promotional"
+    ]
   },
   "brahma": {
     "name": "Brahma",
@@ -13,7 +41,35 @@
       "glass": "#a84b17",
       "label": "#e32c24"
     },
-    "photo": null
+    "photo": {
+      "src": "assets/products/brahma-chopp.png",
+      "optimizedSrc": "assets/products/brahma-chopp.webp",
+      "width": 768,
+      "height": 1024,
+      "alt": "Botella de Brahma Chopp con condensación",
+      "presentation": {
+        "position": "58% 50%",
+        "scale": 1,
+        "glow": "#a5b73c",
+        "fadeFoot": true
+      }
+    },
+    "id": "brahma-chopp",
+    "brand": "Brahma",
+    "packs": [
+      3,
+      6,
+      12
+    ],
+    "variants": [
+      "hero",
+      "card",
+      "detail",
+      "pack",
+      "thumbnail",
+      "cart",
+      "promotional"
+    ]
   },
   "stella-artois": {
     "name": "Stella Artois",
@@ -21,7 +77,14 @@
       "glass": "#52672c",
       "label": "#eee3c5"
     },
-    "photo": null
+    "photo": null,
+    "id": "stella-artois",
+    "brand": "Stella Artois",
+    "packs": [
+      3,
+      6,
+      12
+    ]
   },
   "corona": {
     "name": "Corona",
@@ -29,7 +92,14 @@
       "glass": "#b58a25",
       "label": "#f3e7c0"
     },
-    "photo": null
+    "photo": null,
+    "id": "corona",
+    "brand": "Corona",
+    "packs": [
+      3,
+      6,
+      12
+    ]
   },
   "quilmes": {
     "name": "Quilmes",
@@ -37,7 +107,14 @@
       "glass": "#96651e",
       "label": "#dddff0"
     },
-    "photo": null
+    "photo": null,
+    "id": "quilmes",
+    "brand": "Quilmes",
+    "packs": [
+      3,
+      6,
+      12
+    ]
   },
   "miller": {
     "name": "Miller",
@@ -45,6 +122,13 @@
       "glass": "#805320",
       "label": "#e4d6b7"
     },
-    "photo": null
+    "photo": null,
+    "id": "miller",
+    "brand": "Miller",
+    "packs": [
+      3,
+      6,
+      12
+    ]
   }
 }

@@ -79,3 +79,9 @@ La Home React toma la composición de la referencia oscura. Usa carbón, superfi
 - Capturas en `test-results/high-fidelity/`: Home anterior, Home nueva y Home sin arte. La preview se ejecutó localmente.
 - PASS adicional: filtros de ofertas, vacío de búsqueda y compra deshabilitada para Miller sin stock. Axe no reportó infracciones en el análisis automatizado de las cinco vistas comerciales a 390 px. Se comprobó el selector de packs y el estado sin stock con los componentes reales en Storybook.
 - PASS en `npm run build`, `npm run dev:all` (arranque y reutilización) y `npm run preview`. La salida de Storybook incluye advertencias no bloqueantes de Vite sobre bundles y directivas de Next.
+
+## Image System V1
+
+Brahma Chopp y Heineken usan el registro común en React, Storybook, Image Lab, Design System, Brand Studio y las copias publicadas del laboratorio V7. Cada PNG original mide 768 × 1024 y conserva el SHA-256 del archivo entregado. Cada WebP es sin pérdida y conserva exactamente el alfa. El ahorro es 27,5 % (Brahma) y 29,1 % (Heineken). El esfumado adicional de los bordes se aplica en CSS sin reescribir los archivos.
+
+El comprobante de Canva se documenta en `design-system/templates/README.md`. Se verificó la estructura del PPTX descargado con texto nativo y capas gráficas separadas. El documento de referencia permanece intacto. Canva admite importar el PPTX manualmente como diseño nuevo y resta validar la fidelidad del importador con un diseño real.

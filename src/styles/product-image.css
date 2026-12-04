@@ -1,32 +1,66 @@
-.product-image {
+.bottle.product-image {
+  filter: none;
   display: grid;
   place-self: var(--image-align, auto);
   position: relative;
+  isolation: isolate;
   height: 100%;
   aspect-ratio: var(--image-ratio, 150 / 320);
   overflow: var(--image-overflow, visible);
 }
 
-.product-image > img,
+.product-image[data-glow]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 55% -40% 0;
+  pointer-events: none;
+  opacity: var(--image-glow-intensity, 0);
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    var(--image-glow, transparent),
+    transparent 70%
+  );
+}
+
+.product-image > img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  transform: translate(
+      calc(-1 * var(--image-anchor-x, 50%)),
+      calc(-1 * var(--image-anchor-y, 50%))
+    )
+    scale(var(--image-scale, 1));
+}
+
+.product-image[data-fitted] > img,
 .product-image > svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.product-image > img {
   object-fit: var(--image-fit, contain);
   object-position: var(--image-position, center);
   transform: scale(var(--image-scale, 1));
 }
 
-.product-image[data-image-status="loading"] > img {
-  opacity: 0;
-}
-
 .product-image > svg {
   filter: none;
+}
+
+.product-image[data-fade-foot] > img {
+  mask-image:
+    linear-gradient(to bottom, #000 0 96%, transparent),
+    linear-gradient(to right, transparent, #000 4% 96%, transparent);
+  mask-composite: intersect;
+}
+
+.product-image[data-shadow] > img {
+  filter: drop-shadow(var(--shadow-commerce-contact));
 }
 
 .product-image[data-context="hero"] {

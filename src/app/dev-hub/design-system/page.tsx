@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Metadata } from "next";
 import styles from "../hub.module.css";
+import { ImageSystemSamples } from "../../lab/images/image-system-samples";
 
 export const metadata: Metadata = {
   title: "Wolf Design System · GIRA",
@@ -98,9 +99,11 @@ export default async function DesignSystemPage() {
           </li>
         ))}
         <li>
-          <a href={basePath + "/lab/images/"}>Image Lab</a>
+          <a href="#image-system">Image System</a>
         </li>
       </ul>
+
+      <ImageSystemSamples basePath={basePath} />
 
       {sections.map(({ id, label, files }) => (
         <section key={id} aria-labelledby={id}>

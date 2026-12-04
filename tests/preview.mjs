@@ -186,7 +186,7 @@ try {
   await page.getByRole("combobox").selectOption("brahma");
   assert.match(
     await page.locator('p[role="status"]').innerText(),
-    /Brahma.*provisional/i,
+    /Brahma.*fotografía registrada/i,
   );
   for (const path of [
     "/react/dev-hub/",

@@ -53,6 +53,43 @@ try {
   await page.getByRole("heading", { name: "Mi carrito" }).waitFor();
   assert.match(await page.locator("main").innerText(), /Brahma/);
 
+  await page.goto(origin + "/");
+  const hero = page.locator(".store-hero img").first();
+  await hero.waitFor();
+  assert.ok(
+    await hero.evaluate((image) =>
+      image
+        .decode()
+        .then(
+          () =>
+            image.naturalWidth === 768 &&
+            image.naturalHeight === 1024 &&
+            image.currentSrc.endsWith("/brahma-chopp.webp"),
+        ),
+    ),
+  );
+  const lab = await page.goto(origin + "/lab/images/");
+  assert.equal(lab.status(), 200);
+  await page.waitForFunction(() =>
+    [...document.images].some(
+      (img) =>
+        /heineken\.(webp|png)$/.test(img.currentSrc) &&
+        img.complete &&
+        img.naturalHeight === 1024,
+    ),
+  );
+  await page.goto(
+    origin + "/storybook/iframe.html?id=gira-home--demo&viewMode=story",
+  );
+  await page.waitForFunction(() =>
+    [...document.images].some(
+      (img) =>
+        img.currentSrc.endsWith("/brahma-chopp.webp") &&
+        img.complete &&
+        img.naturalWidth === 768,
+    ),
+  );
+
   const downloads = [
     "/tokens.generated.css",
     "/tokens.generated.json",

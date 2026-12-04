@@ -21,3 +21,7 @@ export const Disponible: Story = {};
 export const SinStock: Story = {
   args: { available: false, product: featuredProducts[1] },
 };
+
+export const Brahma: Story = { args: { product: featuredProducts[1] } };
+export const Heineken: Story = { args: { product: featuredProducts[0] } };
+export const OutOfStock: Story = { args: { available: false } };

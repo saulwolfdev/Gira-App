@@ -315,6 +315,14 @@
   filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.58));
 }
 
+.commerce-detail-art:has(.product-image[data-image-status="ready"]) {
+  transform: none;
+}
+
+.commerce-detail-art > .product-image[data-image-status] {
+  filter: none;
+}
+
 .commerce-packs {
   margin: 0;
   padding: 0;

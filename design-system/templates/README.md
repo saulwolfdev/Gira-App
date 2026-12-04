@@ -9,13 +9,14 @@
 - Las composiciones controlan anclajes, ancho del área de texto, alineación y posición del producto y del halo. El editor permite ajustar posición, escala, recorte, transparencia, margen y efecto.
 - El proyecto V3 guarda valores editados, dimensiones resueltas y las imágenes locales en PNG. El editor recupera proyectos V2 y V3. La exportación PNG genera una imagen compuesta que se puede compartir.
 
-## Vincular diseños de Canva
+## Continuar en Canva
 
-1. Prepará un diseño editable nativo de Canva para cada combinación de plantilla y formato que deba estar disponible.
-2. Verificá dimensiones, tipografías, posiciones, recursos, orden de capas, sombras y degradados. Compará su render con el PNG de Brand Studio. Revisá los estados con producto y sin producto.
-3. Obtené la URL de edición desde Canva, copiándola de **Compartir** con permisos apropiados o usando el campo `edit_url` de la API. Registrala en `templates[].canva[formato]`. El botón **Continuar en Canva** abrirá esa URL solo para la combinación vinculada.
-4. Para transferencia dinámica, la integración necesitaría una identidad autorizada y un backend que use OAuth. Según las capacidades y permisos disponibles, las alternativas son importar un archivo admitido con elementos editables o aplicar Autofill sobre una plantilla con campos etiquetados. Autofill puede cubrir campos declarados; la paridad de las capas y efectos se verifica en Canva. El JSON de Brand Studio funciona como contrato para esa integración.
+1. Abrí Brand Studio, elegí una plantilla y un formato y armá la pieza. Brahma Chopp y Heineken aparecen en la biblioteca desde el registro común. También podés cargar una imagen local.
+2. Elegí **Continuar en Canva · PPTX editable**. El archivo contiene una diapositiva de las dimensiones elegidas, textos editables, color de fondo como forma y fotografías y efectos separados, en el orden actual de la composición. El producto conserva el recorte, la rotación, la opacidad y el halo visibles en la exportación. Canva podrá mover, sustituir o escalar esas imágenes como objetos; los efectos fotográficos dentro de cada capa raster mantienen su apariencia.
+3. Importá el archivo PPTX en Canva para crear un diseño nuevo. Revisá tipografías y espaciado en el importador. Si elegiste Feed, **Abrir referencia Feed en Canva** abre el documento de referencia facilitado, como acceso independiente. El importador no aplica los cambios automáticamente a ese documento.
 
-La búsqueda de diseños disponibles no identificó una plantilla GIRA verificable. Los enlaces quedan vacíos y el botón deshabilitado hasta que haya una plantilla y un formato vinculados. Los proyectos locales y su exportación siguen disponibles. Las fotografías se toman del registro común cuando hay una versión aprobada, o se pueden incorporar como archivo local.
+Podés guardar enlaces por plantilla en `templates[].canva[formato]`; la referencia común se registra en `canvaReference[formato]`. La descarga editable funciona también en formatos sin referencia. La exportación PNG sigue disponible para obtener una copia plana de la pieza.
 
-Fuentes oficiales de Canva [URLs de edición](https://www.canva.dev/docs/apps/rest-apis/reference/designs/) · [Importación editable](https://www.canva.dev/docs/apps/rest-apis/reference/design-imports/) · [Autofill](https://www.canva.dev/docs/apps/rest-apis/autofill-guide/) · [Acceso y permisos](https://www.canva.dev/docs/apps/mcp/access/)
+**Alcance de la conexión.** Brand Studio corre como sitio estático y no contiene credenciales de Canva. Automatizar la creación desde el botón requeriría una conexión OAuth autorizada y un backend que inicie la importación, consulte su resultado y entregue la URL del nuevo diseño. La verificación local cubre el archivo descargado; la equivalencia visual en el importador requiere revisión en Canva.
+
+Fuentes oficiales de Canva [Importar PowerPoint en Canva](https://www.canva.com/es_es/help/powerpoint-import/) · [API de importación de diseños](https://www.canva.dev/docs/apps/rest-apis/reference/design-imports/).

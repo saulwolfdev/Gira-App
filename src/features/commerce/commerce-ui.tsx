@@ -231,7 +231,7 @@ export function Combos({ basePath }: { basePath: string }) {
                     <CommerceArtwork
                       product={product}
                       basePath={basePath}
-                      context="combo"
+                      context={offers ? "promotional" : "pack"}
                     />
                   </div>
                 ))}
@@ -305,13 +305,13 @@ export function PackSelector({
                       <CommerceArtwork
                         product={product}
                         basePath={basePath}
-                        context="combo"
+                        context="pack"
                       />
                     )}
                     <CommerceArtwork
                       product={product}
                       basePath={basePath}
-                      context="combo"
+                      context="pack"
                     />
                   </span>
                 )}
@@ -535,7 +535,11 @@ export function Cart({ basePath }: { basePath: string }) {
             <li key={line.i + "/" + line.q + "/" + index}>
               <div className="commerce-cart-row">
                 <div className="commerce-cart-art">
-                  <CommerceArtwork product={product} basePath={basePath} />
+                  <CommerceArtwork
+                    product={product}
+                    basePath={basePath}
+                    context="cart"
+                  />
                 </div>
                 <div>
                   <h2>{product.name}</h2>

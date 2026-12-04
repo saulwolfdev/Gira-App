@@ -1,12 +1,14 @@
-"use strict";
+import { exportCanvaDeck } from "./editable-deck.js";
 
 const element = (id) => document.getElementById(id);
 const canvas = element("art");
-const context = canvas.getContext("2d");
+let context = canvas.getContext("2d");
 const status = (value) => {
   element("status").textContent = value;
 };
 const contractUrl = "../design-system/templates/brand-studio.json";
+let exportLayers;
+let layerName;
 const copyFields = ["headline", "subtitle", "price", "cta"];
 const editableFields = [
   ...copyFields,
@@ -23,6 +25,8 @@ const editableFields = [
   "brightness",
   "contrast",
   "opacity",
+  "rotation",
+  "product-layer",
   "crop",
   "margin",
   "pack",
@@ -102,11 +106,25 @@ function textBlock(text, box, appearance) {
   context.textAlign = align;
   const anchor =
     x + (align === "center" ? width / 2 : align === "right" ? width : 0);
+  const visibleLines = [];
   for (const [index, line] of lines.entries()) {
     const top = y + index * size * 1.13;
     if (top + size > y + height + 1) break;
     context.fillText(line, anchor, top, width);
+    visibleLines.push(line);
   }
+  if (visibleLines.length)
+    exportLayers?.push({
+      kind: "text",
+      name: layerName,
+      ...box,
+      size,
+      weight,
+      color,
+      font,
+      align,
+      lines: visibleLines,
+    });
   return Math.min(y + height, y + lines.length * size * 1.13);
 }
 
@@ -139,6 +157,11 @@ function drawProduct(image, width, height) {
     "%) contrast(" +
     value("contrast") +
     "%)";
+  context.translate(
+    width * percentage("position"),
+    height * percentage("vertical") - imageHeight / 2,
+  );
+  context.rotate((Number(value("rotation")) * Math.PI) / 180);
   context.shadowColor = "rgb(0 0 0 / .55)";
   context.shadowBlur = Math.min(width, height) * 0.035;
   context.drawImage(
@@ -147,8 +170,8 @@ function drawProduct(image, width, height) {
     image.height * trim,
     cropWidth,
     cropHeight,
-    width * percentage("position") - imageWidth / 2,
-    height * percentage("vertical") - imageHeight,
+    -imageWidth / 2,
+    -imageHeight / 2,
     imageWidth,
     imageHeight,
   );
@@ -173,7 +196,54 @@ function canvaEditorUrl(candidate) {
 }
 
 function currentCanvaUrl() {
-  return canvaEditorUrl(activeTemplate().canva[value("format")]);
+  return canvaEditorUrl(
+    activeTemplate().canva[value("format")] ??
+      contract.canvaReference?.[value("format")],
+  );
+}
+
+function capturePicture(source, name, trim) {
+  let { width, height } = source;
+  let x = 0,
+    y = 0;
+  if (trim) {
+    const { data } = source.getContext("2d").getImageData(0, 0, width, height);
+    let right = -1,
+      bottom = -1;
+    x = width;
+    y = height;
+    for (let row = 0; row < height; row++) {
+      for (let column = 0; column < width; column++) {
+        if (!data[(row * width + column) * 4 + 3]) continue;
+        x = Math.min(x, column);
+        y = Math.min(y, row);
+        right = Math.max(right, column);
+        bottom = Math.max(bottom, row);
+      }
+    }
+    if (right < 0) return;
+    width = right - x + 1;
+    height = bottom - y + 1;
+    const clipped = document.createElement("canvas");
+    clipped.width = width;
+    clipped.height = height;
+    clipped
+      .getContext("2d")
+      .drawImage(source, x, y, width, height, 0, 0, width, height);
+    source = clipped;
+  }
+  const base64 = source.toDataURL("image/png").split(",")[1];
+  exportLayers.push({
+    kind: "picture",
+    name,
+    x,
+    y,
+    width,
+    height,
+    bytes: Uint8Array.from(atob(base64), (character) =>
+      character.charCodeAt(0),
+    ),
+  });
 }
 
 function draw() {
@@ -351,11 +421,56 @@ function draw() {
       );
     },
   };
-  contract.layers.forEach(({ id }) => painters[id]());
-  element("canva").disabled = !currentCanvaUrl();
+  const order = [...contract.layers];
+  if (value("product-layer") !== "original") {
+    const productIndex = order.findIndex(({ id }) => id === "product");
+    const [product] = order.splice(productIndex, 1);
+    const target = order.findIndex(
+      ({ id }) =>
+        id === (value("product-layer") === "front" ? "age" : "gradient"),
+    );
+    order.splice(target, 0, product);
+  }
+  for (const { id } of order) {
+    layerName = id;
+    const picture =
+      id === "gradient" ||
+      id === "light" ||
+      (id === "background" && imageSlots.background) ||
+      (id === "product" && imageSlots.asset);
+    if (exportLayers && picture) {
+      const layer = document.createElement("canvas");
+      layer.width = width;
+      layer.height = height;
+      const destination = context;
+      context = layer.getContext("2d");
+      try {
+        painters[id]();
+      } finally {
+        context = destination;
+      }
+      context.drawImage(layer, 0, 0);
+      capturePicture(layer, id, id === "product");
+      continue;
+    }
+    if (id === "canvas")
+      exportLayers?.push({
+        kind: "fill",
+        name: id,
+        x: 0,
+        y: 0,
+        width,
+        height,
+        color: color.canvas,
+      });
+    painters[id]();
+  }
+  element("canva").disabled = false;
+  element("canva-reference").hidden = !currentCanvaUrl();
+  element("canva-reference").href = currentCanvaUrl() || "#";
   element("canva-status").textContent = currentCanvaUrl()
-    ? "Abre el diseño vinculado. Los cambios de esta sesión quedan en el proyecto GIRA."
-    : "El formato seleccionado todavía no tiene un diseño de Canva vinculado.";
+    ? "Descarga un PPTX con capas separadas. Importalo en Canva como un diseño nuevo. La referencia Feed se abre por separado."
+    : "Descarga un PPTX con capas separadas. Importalo en Canva como un diseño nuevo. Este formato no tiene una referencia vinculada.";
 }
 
 function download(blob, name) {
@@ -420,11 +535,13 @@ function restoreDefaults() {
     brightness: 100,
     contrast: 100,
     opacity: 100,
+    rotation: 0,
     crop: 0,
     margin: 0,
   };
   for (const [id, number] of Object.entries(defaults))
     element(id).value = number;
+  element("product-layer").value = "original";
   applyTemplate();
 }
 
@@ -483,7 +600,27 @@ async function loadLibrary() {
       const registry = await response.json();
       for (const [id, entry] of Object.entries(registry)) {
         if (!entry.photo?.src || !/^assets\//.test(entry.photo.src)) continue;
-        photos.set(id, new URL("../" + entry.photo.src, response.url));
+        const resource = entry.photo.optimizedSrc || entry.photo.src;
+        if (!/^assets\//.test(resource)) continue;
+        const photo = new URL("../" + resource, response.url);
+        photos.set(id, photo);
+        const thumbnail = document.createElement("button");
+        thumbnail.type = "button";
+        thumbnail.className = "library-photo";
+        thumbnail.setAttribute(
+          "aria-label",
+          "Usar fotografía de " + entry.name,
+        );
+        const image = document.createElement("img");
+        image.src = photo.href;
+        image.alt = "";
+        image.loading = "lazy";
+        thumbnail.append(image, document.createTextNode(entry.name));
+        thumbnail.onclick = () => {
+          element("registered-asset").value = id;
+          element("registered-asset").dispatchEvent(new Event("change"));
+        };
+        element("library-thumbnails").append(thumbnail);
         setOption(element("registered-asset"), id, entry.name);
       }
       break;
@@ -594,8 +731,23 @@ async function boot() {
       event.target.value = "";
     };
     element("canva").onclick = () => {
-      const url = currentCanvaUrl();
-      if (url) window.open(url, "_blank", "noopener,noreferrer");
+      try {
+        exportLayers = [];
+        draw();
+        const deck = exportCanvaDeck({
+          width: canvas.width,
+          height: canvas.height,
+          layers: exportLayers,
+        });
+        download(deck, activeTemplate().id + "-" + value("format") + ".pptx");
+        status("PPTX descargado. Importalo en Canva para continuar.");
+      } catch {
+        status(
+          "No se pudo preparar la composición editable. Volvé a intentar.",
+        );
+      } finally {
+        exportLayers = undefined;
+      }
     };
     restoreDefaults();
     void document.fonts?.ready.then(draw);

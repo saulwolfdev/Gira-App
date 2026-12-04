@@ -39,7 +39,7 @@ export function Home({
             <ProductImage
               product={featured.image}
               basePath={basePath}
-              context="campaign"
+              variant="hero"
               alt=""
             />
           </div>

@@ -1,6 +1,10 @@
+#app:has(> .image-lab),
+#app:has(.image-system-samples) {
+  max-width: calc(var(--layout-viewport) * 2);
+}
 .image-lab-controls {
   display: grid;
-  gap: var(--space-small);
+  gap: var(--space-gap);
 }
 
 .image-lab-controls input[type="range"] {
@@ -8,8 +12,68 @@
   accent-color: var(--color-accent);
 }
 
+.image-lab-controls input[type="radio"],
+.image-lab-controls input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
 .image-lab-controls select {
   margin-top: var(--space-small);
+}
+
+.image-lab-ranges,
+.image-lab-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr));
+  gap: var(--space-gap);
+}
+
+.image-lab-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-small);
+}
+
+.image-lab-range output {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+
+.image-lab-range input {
+  grid-column: 1 / -1;
+  min-height: 24px;
+}
+
+.image-lab-controls fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-small);
+  border: 1px solid var(--color-tile-border);
+  border-radius: var(--radius-tile);
+}
+
+.image-lab-controls fieldset label {
+  display: flex;
+  gap: var(--space-small);
+  align-items: center;
+  min-height: 32px;
+  margin: 0;
+}
+
+.image-lab-effects {
+  display: flex;
+  gap: var(--space-small) var(--space-gap);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.image-lab-effects input[type="color"] {
+  width: 44px;
+  height: 36px;
+  padding: 3px;
 }
 
 .image-lab-grid {
@@ -29,6 +93,9 @@
 }
 
 .image-lab-stage {
+  --lab-surface: var(--lab-context-surface, var(--color-tile-surface));
+  --lab-background: none;
+  position: relative;
   min-height: 225px;
   display: grid;
   place-items: center;
@@ -36,29 +103,52 @@
   isolation: isolate;
   border: 1px solid var(--color-tile-border);
   border-radius: var(--radius-tile);
-  background: var(--color-tile-surface);
+  background: var(--lab-background) var(--lab-surface);
 }
 
-.image-lab-figure[data-context="hero"] .image-lab-stage,
-.image-lab-figure[data-context="campaign"] .image-lab-stage {
+.image-lab-stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  opacity: var(--lab-glow-strength, 0);
+  background: radial-gradient(
+    ellipse at center 80%,
+    var(--lab-glow-color, var(--color-accent)),
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+.image-lab-stage[data-surface="light"] {
+  --lab-surface: var(--color-text);
+}
+
+.image-lab-stage[data-surface="checker"] {
+  --lab-background: repeating-conic-gradient(
+      var(--color-surface) 0 25%,
+      var(--color-tile-border) 0 50%
+    )
+    0 0 / 18px 18px;
+}
+
+.image-lab-stage[data-gradient="true"] {
   background:
     radial-gradient(
-      ellipse at 80% 45%,
+      ellipse at 85% 75%,
       var(--color-hero-glow),
-      transparent 70%
+      transparent 66%
     ),
-    var(--color-hero-surface);
-}
-
-.image-lab-grid .image-lab-figure .image-lab-stage[data-light="true"] {
-  background: var(--color-text);
+    var(--lab-background) var(--lab-surface);
 }
 
 .image-lab-frame {
+  --lab-frame-height: var(--lab-context-height, 160px);
   display: grid;
   place-items: center;
-  width: 100%;
-  height: 120px;
+  width: min(100%, calc(var(--lab-frame-height) * var(--lab-ratio, 0.75)));
+  aspect-ratio: var(--lab-ratio, 0.75);
+  outline: 1px dashed var(--color-tile-border);
 }
 
 .image-lab-frame[data-clip="true"] {
@@ -68,51 +158,58 @@
 
 .image-lab-art {
   display: flex;
+  align-items: end;
   justify-content: center;
   width: 100%;
-  height: 112px;
+  height: min(100%, var(--lab-frame-height));
+  transform: translate(var(--lab-x, 0px), var(--lab-y, 0px))
+    scale(var(--lab-scale, 1));
 }
 
-.image-lab-figure[data-context="hero"] .image-lab-art,
-.image-lab-figure[data-context="campaign"] .image-lab-art {
-  height: 136px;
+.image-lab-art[data-shadow="true"] {
+  filter: drop-shadow(0 9px 15px var(--color-surface));
 }
 
-.image-lab-figure[data-context="detail"] .image-lab-art {
-  height: 128px;
+.image-lab-art .product-image[data-context="hero"] {
+  min-width: 0;
 }
 
-.image-lab-figure[data-context="combo"] .image-lab-art {
-  transform-origin: right center;
+.image-lab-combo-back {
+  display: flex;
+  align-items: end;
+  height: 100%;
+  margin-inline-end: -20%;
+  transform: scale(0.82);
+  transform-origin: center bottom;
 }
 
-.image-lab-figure[data-context="isolated"] .bottle {
-  filter: none;
+.image-system-samples .image-lab-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
 }
-.image-lab-figure[data-context="isolated"] .image-lab-stage {
-  background: var(--color-surface);
+
+.image-system-art {
+  display: flex;
+  width: 100%;
+  height: 166px;
+  justify-content: center;
+  align-items: end;
+  gap: var(--space-small);
+}
+
+.image-lab-figure[data-context="hero"],
+.image-lab-figure[data-context="campaign"] {
+  --lab-context-height: 178px;
+  --lab-context-surface: var(--color-hero-surface);
+}
+
+.image-lab-figure[data-context="card"] {
+  --lab-context-height: 132px;
+}
+
+.image-lab-figure[data-context="detail"] {
+  --lab-context-height: 170px;
 }
 
 .image-lab-figure[data-context="hero"] .image-lab-art {
   justify-content: end;
-  padding-inline-end: var(--space-small);
-}
-
-.image-lab-figure[data-context="combo"] .image-lab-stage {
-  background:
-    radial-gradient(
-      ellipse at 50% 90%,
-      var(--color-tile-glow),
-      transparent 70%
-    ),
-    var(--color-tile-surface);
-}
-
-.image-lab-combo-back {
-  margin-inline-end: calc(-1 * var(--space-small));
-  transform: scale(0.84);
-}
-
-.image-lab-figure[data-context="detail"] .image-lab-stage {
-  background: var(--color-hero-surface);
 }

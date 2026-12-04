@@ -1,0 +1,21 @@
+.bottle-photo {
+  position: relative;
+  display: inline-block;
+  aspect-ratio: 150 / 320;
+  flex: none;
+  filter: none;
+}
+
+.bottle-photo img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: calc(-1 * var(--photo-x, 50%)) 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+
+.bottle-photo[data-fade-foot] img {
+  mask-image: linear-gradient(#000 96%, transparent 100%);
+}
