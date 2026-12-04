@@ -7,3 +7,10 @@ export const ecosystemRedirects = {
   "/react": "/",
   "/react/": "/",
 };
+
+export const ecosystemPrefixRedirects = {
+  "/react/": "/",
+  "/public/assets/": "/assets/",
+  "/public/brand-studio/": "/brand-studio/",
+  "/public/design-lab/": "/design-lab/",
+};

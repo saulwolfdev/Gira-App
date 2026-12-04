@@ -11,7 +11,10 @@ import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { copyBrandSurfaces } from "./brand-surfaces.mjs";
-import { ecosystemRedirects } from "./ecosystem-routes.mjs";
+import {
+  ecosystemRedirects,
+  ecosystemPrefixRedirects,
+} from "./ecosystem-routes.mjs";
 
 const require = createRequire(import.meta.url);
 const ecosystem = process.argv.includes("--ecosystem");
@@ -58,7 +61,13 @@ if (ecosystem) {
   );
   await writeFile(
     resolve(output, "_redirects"),
-    rules.concat("/react/* /:splat 302!").join("\n") + "\n",
+    rules
+      .concat(
+        Object.entries(ecosystemPrefixRedirects).map(
+          ([source, target]) => source + "* " + target + ":splat 302!",
+        ),
+      )
+      .join("\n") + "\n",
   );
 
   try {

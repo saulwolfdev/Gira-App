@@ -1,4 +1,7 @@
-import { ecosystemRedirects } from "./ecosystem-routes.mjs";
+import {
+  ecosystemRedirects,
+  ecosystemPrefixRedirects,
+} from "./ecosystem-routes.mjs";
 import { createServer } from "node:http";
 import { realpath, stat } from "node:fs/promises";
 import { createReadStream } from "node:fs";
@@ -29,12 +32,18 @@ export async function servePreview({ port, host, ecosystem = false }) {
     }
     try {
       const url = new URL(request.url, "http://localhost");
+      const prefix =
+        ecosystem &&
+        Object.keys(ecosystemPrefixRedirects).find((key) =>
+          url.pathname.startsWith(key),
+        );
       const target =
         ecosystem &&
         (Object.hasOwn(ecosystemRedirects, url.pathname)
           ? ecosystemRedirects[url.pathname]
-          : url.pathname.startsWith("/react/")
-            ? "/" + url.pathname.slice(7)
+          : prefix
+            ? ecosystemPrefixRedirects[prefix] +
+              url.pathname.slice(prefix.length)
             : "");
       if (target) {
         response.writeHead(302, { Location: target + url.search }).end();

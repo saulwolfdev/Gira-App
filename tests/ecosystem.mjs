@@ -21,6 +21,8 @@ try {
     ["/", ".store-main"],
     ["/react/productos/", ".store-main"],
     ["/index.html", "#app"],
+    ["/public/brand-studio/index.html", "main"],
+    ["/public/design-lab/index.html", "h1"],
     ["/admin/", 'html[data-mode="admin"]'],
     ["/admin.html", 'html[data-mode="admin"]'],
     ["/mock/", "h1"],
@@ -56,6 +58,7 @@ try {
     "/tokens.generated.json",
     "/design-system/templates/brand-studio.json",
     "/assets/product-images.json",
+    "/public/assets/product-images.json",
   ];
   for (const route of downloads) {
     const response = await page.request.get(origin + route);
