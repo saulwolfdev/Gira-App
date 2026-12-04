@@ -2,8 +2,8 @@
   publish = "."
 
 [context.deploy-preview]
-  command = "npm run build:preview"
-  publish = "preview"
+  command = "npm run build:ecosystem"
+  publish = "ecosystem"
 
 [context.branch-deploy]
   command = "npm run build:preview"

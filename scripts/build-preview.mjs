@@ -1,31 +1,96 @@
-import { cp, copyFile, mkdir } from "node:fs/promises";
+import {
+  cp,
+  copyFile,
+  lstat,
+  mkdir,
+  realpath,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
+import { resolve } from "node:path";
+import { copyBrandSurfaces } from "./brand-surfaces.mjs";
+import { ecosystemRedirects } from "./ecosystem-routes.mjs";
 
 const require = createRequire(import.meta.url);
+const ecosystem = process.argv.includes("--ecosystem");
 await import("./prepare.mjs");
 const result = spawnSync(
   process.execPath,
   [require.resolve("next/dist/bin/next"), "build", "--webpack"],
   {
     stdio: "inherit",
-    env: { ...process.env, NEXT_PUBLIC_BASE_PATH: "/react" },
+    env: {
+      ...process.env,
+      NEXT_PUBLIC_BASE_PATH: ecosystem ? "" : "/react",
+      NEXT_PUBLIC_GIRA_ECOSYSTEM: ecosystem ? "1" : "",
+    },
   },
 );
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status ?? 1);
 
-await mkdir("preview", { recursive: true });
-await cp("out", "preview/react", { recursive: true });
-await Promise.all(
-  ["index.html", "admin.html", "app.js", "styles.css", "favicon.ico"].map(
-    (file) => copyFile(file, "preview/" + file),
-  ),
-);
-await cp("studio", "preview/studio", { recursive: true });
-await mkdir("preview/design-system", { recursive: true });
-await Promise.all(
-  ["index.html", "tokens.json", "HANDOFF.md"].map((name) =>
-    copyFile("design-system/" + name, "preview/design-system/" + name),
-  ),
-);
+if (ecosystem) {
+  const output = resolve(await realpath("."), "ecosystem");
+  const previous = await lstat(output).catch((error) => {
+    if (error.code !== "ENOENT") throw error;
+    return null;
+  });
+  if (previous) {
+    if (!previous.isDirectory() || (await realpath(output)) !== output) {
+      throw new Error(
+        "La salida ecosystem debe ser un directorio real dentro del proyecto.",
+      );
+    }
+    await rm(output, { recursive: true });
+  }
+  await cp("out", output, { recursive: true });
+  await copyBrandSurfaces(output);
+  await Promise.all(
+    ["admin.html", "app.js"].map((name) =>
+      copyFile(name, resolve(output, name)),
+    ),
+  );
+  await copyFile("public/design-lab/styles.css", resolve(output, "styles.css"));
+  const rules = Object.entries(ecosystemRedirects).map(
+    ([source, target]) => source + " " + target + " 302!",
+  );
+  await writeFile(
+    resolve(output, "_redirects"),
+    rules.concat("/react/* /:splat 302!").join("\n") + "\n",
+  );
+
+  try {
+    const storybook = spawnSync(
+      process.execPath,
+      [
+        require
+          .resolve("storybook/package.json")
+          .replace(/package\.json$/, "dist/bin/dispatcher.js"),
+        "build",
+      ],
+      { stdio: "inherit" },
+    );
+    if (storybook.status !== 0)
+      throw storybook.error ?? new Error("Build de Storybook interrumpido");
+    await cp("storybook-static", resolve(output, "storybook"), {
+      recursive: true,
+    });
+  } catch (error) {
+    console.warn(
+      "Storybook quedó fuera de esta exportación. La aplicación está lista en ecosystem/.",
+      error.message,
+    );
+  }
+} else {
+  await mkdir("preview", { recursive: true });
+  await cp("out", "preview/react", { recursive: true });
+  await Promise.all(
+    ["index.html", "admin.html", "app.js", "styles.css", "favicon.ico"].map(
+      (file) => copyFile(file, "preview/" + file),
+    ),
+  );
+  await copyBrandSurfaces("preview");
+  await cp("public/assets", "preview/assets", { recursive: true });
+}

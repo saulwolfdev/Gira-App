@@ -1,4 +1,5 @@
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyBrandSurfaces } from "./brand-surfaces.mjs";
 import { generateTokens } from "./generate-tokens.mjs";
 
 await generateTokens();
@@ -12,7 +13,11 @@ await Promise.all([
   copyFile("favicon.ico", "public/favicon.ico"),
   copyFile("index.html", directory + "/cliente.html"),
   copyFile("admin.html", directory + "/admin.html"),
-  copyFile("styles.css", directory + "/styles.css"),
+  Promise.all([
+    readFile("public/tokens.generated.css", "utf8"),
+    readFile("src/styles/prototype.generated.css", "utf8"),
+  ]).then((styles) => writeFile(directory + "/styles.css", styles.join("\n"))),
+  copyBrandSurfaces("public"),
   writeFile(
     directory + "/app.js",
     source

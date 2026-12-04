@@ -1,3 +1,4 @@
+import { ecosystemRedirects } from "./ecosystem-routes.mjs";
 import { createServer } from "node:http";
 import { realpath, stat } from "node:fs/promises";
 import { createReadStream } from "node:fs";
@@ -19,8 +20,8 @@ const mimeTypes = {
   ".woff2": "font/woff2",
 };
 
-export async function servePreview({ port, host }) {
-  const root = await realpath("preview");
+export async function servePreview({ port, host, ecosystem = false }) {
+  const root = await realpath(ecosystem ? "ecosystem" : "preview");
   const server = createServer(async (request, response) => {
     if (request.method !== "GET" && request.method !== "HEAD") {
       response.writeHead(405, { Allow: "GET, HEAD" }).end();
@@ -28,6 +29,17 @@ export async function servePreview({ port, host }) {
     }
     try {
       const url = new URL(request.url, "http://localhost");
+      const target =
+        ecosystem &&
+        (Object.hasOwn(ecosystemRedirects, url.pathname)
+          ? ecosystemRedirects[url.pathname]
+          : url.pathname.startsWith("/react/")
+            ? "/" + url.pathname.slice(7)
+            : "");
+      if (target) {
+        response.writeHead(302, { Location: target + url.search }).end();
+        return;
+      }
       const requested = resolve(root, "." + decodeURIComponent(url.pathname));
       if (requested !== root && !requested.startsWith(root + sep))
         throw new Error("Ruta inválida");

@@ -64,6 +64,7 @@
   font-weight: 750;
 }
 .store-logo {
+  text-transform: capitalize;
   position: relative;
   display: inline-block;
   font-size: clamp(var(--type-display), 11vw, var(--type-display-xl));

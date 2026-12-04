@@ -20,7 +20,9 @@
     "build": "npm run prepare && next build --webpack",
     "build:preview": "node scripts/build-preview.mjs",
     "dev:all": "node scripts/dev.mjs --all",
-    "preview": "node scripts/preview.mjs"
+    "preview": "node scripts/preview.mjs",
+    "build:ecosystem": "node scripts/build-preview.mjs --ecosystem",
+    "test:ecosystem": "node tests/ecosystem.mjs"
   },
   "dependencies": {
     "next": "16.5.0",

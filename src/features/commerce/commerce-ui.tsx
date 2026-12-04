@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 
 import { Icon } from "../../components/ui/icon";
 import {
@@ -260,38 +260,128 @@ export function Combos({ basePath }: { basePath: string }) {
   );
 }
 
-function PackSelector({
+export function PackSelector({
+  basePath,
   product,
   value,
   select,
   available,
+  variant = "visual",
 }: {
+  basePath: string;
   product: Product;
   value: PackSize;
   select: (size: PackSize) => void;
   available: number;
+  variant?: "visual" | "compact";
 }) {
+  const groupName = useId();
+
   return (
     <fieldset className="commerce-packs">
       <legend>Elegí tu pack</legend>
       <div>
-        {packSizes.map((size) => (
-          <label key={size}>
+        {packSizes.map((size) => {
+          const price = packPrice(product, size);
+          const outOfStock = available < size;
+          return (
+            <label key={size}>
+              <input
+                type="radio"
+                name={groupName}
+                value={size}
+                checked={size === value}
+                disabled={outOfStock}
+                onChange={() => select(size)}
+              />
+              <span className="commerce-pack-card">
+                {variant === "visual" && (
+                  <span
+                    className="commerce-pack-art"
+                    data-volume={size}
+                    aria-hidden="true"
+                  >
+                    {size > 3 && (
+                      <CommerceArtwork
+                        product={product}
+                        basePath={basePath}
+                        context="combo"
+                      />
+                    )}
+                    <CommerceArtwork
+                      product={product}
+                      basePath={basePath}
+                      context="combo"
+                    />
+                  </span>
+                )}
+                <b>x{size}</b>
+                <small>{formatPrice(price)}</small>
+                {outOfStock ? (
+                  <small>Sin stock</small>
+                ) : (
+                  price < product.price * size && (
+                    <small className="commerce-pack-offer">Con descuento</small>
+                  )
+                )}
+              </span>
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+export function ContainerSelector({
+  count,
+  value,
+  deposit,
+  onChange,
+}: {
+  count: PackSize;
+  value: number;
+  deposit: number;
+  onChange: (value: number) => void;
+}) {
+  const groupName = useId();
+  const mode = value === 0 ? "none" : value === count ? "all" : "some";
+  const choices = [
+    { id: "all", label: "Tengo todos", value: count },
+    { id: "some", label: "Tengo algunos", value: 1 },
+    { id: "none", label: "No tengo envases", value: 0 },
+  ] as const;
+
+  return (
+    <fieldset className="commerce-packs commerce-containers" id="envases">
+      <legend>Envases retornables</legend>
+      <div>
+        {choices.map((choice) => (
+          <label key={choice.id}>
             <input
               type="radio"
-              name="pack-size"
-              value={size}
-              checked={size === value}
-              onChange={() => select(size)}
+              name={groupName}
+              checked={mode === choice.id}
+              onChange={() => onChange(choice.value)}
             />
-            <span>
-              <b>x{size}</b>
-              <small>{formatPrice(packPrice(product, size))}</small>
-              {available < size && <small>Sin stock</small>}
-            </span>
+            <span className="commerce-pack-card">{choice.label}</span>
           </label>
         ))}
       </div>
+      {mode === "some" && (
+        <Stepper
+          label="envases compatibles"
+          value={value}
+          minimum={1}
+          maximum={count - 1}
+          onLess={() => onChange(value - 1)}
+          onMore={() => onChange(value + 1)}
+        />
+      )}
+      <p aria-live="polite">
+        Traés {value} de {count} envases compatibles. Cargo por faltantes{" "}
+        <strong>{formatPrice((count - value) * deposit)}</strong>
+      </p>
     </fieldset>
   );
 }
@@ -317,7 +407,6 @@ export function ProductDetail({
           stockFor(product, state) - numberInCart(product, state.cart),
         );
   const open = shopIsOpen(state);
-  const bottleCharge = product.exchange ? (size - returns) * state.deposit : 0;
 
   function choosePack(next: PackSize) {
     setChoice(next);
@@ -355,28 +444,19 @@ export function ProductDetail({
         </div>
       </div>
       <PackSelector
+        basePath={basePath}
         product={product}
         value={size}
         select={choosePack}
         available={stock}
       />
       {product.exchange && (
-        <div className="commerce-returns">
-          <div>
-            <h2>Envases retornables</h2>
-            <p>
-              Traés {returns} de {size} envases compatibles. Cargo por
-              faltantes: {formatPrice(bottleCharge)}.
-            </p>
-          </div>
-          <Stepper
-            label="envases compatibles"
-            value={returns}
-            maximum={size}
-            onLess={() => setReturns(returns - 1)}
-            onMore={() => setReturns(returns + 1)}
-          />
-        </div>
+        <ContainerSelector
+          count={size}
+          value={returns}
+          deposit={state.deposit}
+          onChange={setReturns}
+        />
       )}
       {(!open || stock < size || error) && (
         <p className="commerce-error" role="alert">

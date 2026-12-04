@@ -71,3 +71,13 @@ npm run preview
 Desde una segunda terminal podés ejecutar `npm run test:preview`. Para acceder desde un celular en la misma red, iniciá `npm run preview -- --host 0.0.0.0` y abrí `http://<IPv4-del-equipo>:4173/react/`. Obtené la IPv4 con `ipconfig` y comprobá el firewall local.
 
 Para crear un borrador remoto, consultar las [instrucciones exactas de Netlify](docs/deployment.md#borrador-manual-en-netlify). Para revisar o recuperar una versión, ver [Producción y rollback](docs/deployment.md#producción-y-rollback).
+
+## Evaluar las rutas V3
+
+```powershell
+npm run build:ecosystem
+npm run test:ecosystem
+npm run preview -- --ecosystem
+```
+
+Abrí [el Hub V3](http://127.0.0.1:4173/dev-hub/), [Workflow](http://127.0.0.1:4173/workflow/), [Brand Studio](http://127.0.0.1:4173/studio/) o [Storybook](http://127.0.0.1:4173/storybook/). Usá el [mapa de rutas de publicación](docs/deployment.md#salida-v3-del-ecosistema) para comprobar los destinos heredados. La versión previa con React en `/react/` sigue disponible con `npm run build:preview` y `npm run preview`.

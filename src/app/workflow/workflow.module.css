@@ -1,0 +1,55 @@
+.workflow {
+  width: min(100%, 900px);
+  align-self: center;
+  padding: var(--space-24, 24px) clamp(16px, 4vw, 32px);
+  color: var(--color-commerce-text);
+}
+
+.workflow p {
+  color: var(--color-commerce-secondary);
+}
+.workflow nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8, 8px);
+  justify-content: start;
+  border-radius: var(--radius-16, 16px);
+}
+.workflow a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-control, 44px);
+  color: var(--color-accent);
+}
+.workflow nav a {
+  padding-inline: var(--space-8, 8px);
+}
+.workflow ol {
+  display: grid;
+  gap: var(--space-8, 8px);
+  padding-inline-start: var(--space-24, 24px);
+}
+.workflow li {
+  padding: var(--space-12, 12px);
+  border: 1px solid var(--color-commerce-border);
+  border-radius: var(--radius-16, 16px);
+  background: var(--color-commerce-surface);
+}
+.workflow li small {
+  display: inline-block;
+  color: var(--color-commerce-secondary);
+  margin-inline-start: var(--space-8, 8px);
+}
+.workflow li p {
+  margin-block: var(--space-4, 4px);
+}
+.workflow summary {
+  min-height: var(--size-control, 44px);
+  cursor: pointer;
+  align-content: center;
+}
+.workflow a:focus-visible,
+.workflow summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}

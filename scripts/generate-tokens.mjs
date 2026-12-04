@@ -44,6 +44,10 @@ export function resolveToken(key, tokens, trail = []) {
 
   const value = token.$value;
   switch (token.$type) {
+    case "string":
+      if (typeof value === "string" && value.trim() && !/[\r\n]/.test(value))
+        return JSON.stringify(value);
+      break;
     case "color":
       if (
         typeof value === "string" &&
@@ -88,6 +92,15 @@ export function resolveToken(key, tokens, trail = []) {
     case "number":
       if (Number.isFinite(value)) return String(value);
       break;
+    case "cubicBezier":
+      if (
+        Array.isArray(value) &&
+        value.length === 4 &&
+        value.every(Number.isFinite) &&
+        [value[0], value[2]].every((part) => part >= 0 && part <= 1)
+      )
+        return "cubic-bezier(" + value.join(", ") + ")";
+      break;
     case "gradient":
     case "shadow":
       if (typeof value === "string" && !/[;\r\n]/.test(value)) {
@@ -105,6 +118,167 @@ export function resolveToken(key, tokens, trail = []) {
       break;
   }
   throw new Error("Valor inválido para " + key + " (" + token.$type + ")");
+}
+
+// The historical Studio and gallery keep their public variable names.
+const studioAliases = {
+  bg: "color.studio-background",
+  surface: "color.studio-surface",
+  canvas: "color.surface",
+  accent: "color.accent",
+  text: "color.text",
+  muted: "color.muted",
+  border: "color.tile-border",
+  "font-display": "font.studio-display",
+  "font-body": "font.studio-body",
+  "primary-foreground": "color.on-accent",
+  destructive: "color.error",
+  success: "color.success",
+  warning: "color.warning",
+  information: "color.information",
+  radius: "radius.20",
+  "radius-sm": "radius.8",
+  "radius-md": "size.px13",
+  "radius-lg": "radius.20",
+  "radius-xl": "radius.24",
+  "radius-pill": "radius.full",
+  "height-sm": "size.px36",
+  "height-md": "size.control",
+  "height-lg": "size.px50",
+  "gradient-panel": "gradient.studio-panel",
+  "gradient-hero": "gradient.studio-hero",
+  "gradient-overlay": "gradient.studio-overlay",
+  "shadow-product": "shadow.studio-product",
+  "shadow-overlay": "shadow.studio-overlay",
+  "duration-fast": "motion.studio-fast",
+  "duration-normal": "motion.studio-normal",
+  ease: "motion.studio-ease",
+  "text-xs": "type.caption",
+  "text-sm": "size.px13",
+  "text-base": "type.body",
+  "text-lg": "type.h3",
+  "text-xl": "type.h2",
+  "text-2xl": "type.h1",
+  "text-display": "type.display-xl",
+  "leading-tight": "type.studio-tight",
+  "leading-body": "font.body-line",
+};
+
+const studioFormats = ["feed", "story", "square", "banner", "cover"];
+const studioSpacing = [2, 4, 6, 8, 12, 16, 24, 32, 48, 64];
+
+function projectStudio(tokens, css, publicKeys, cssName) {
+  const resolve = (key) => resolveToken(key, tokens);
+  const compatible = (key) => resolve(studioAliases[key]);
+  const reference = (key) =>
+    publicKeys.includes(key) ? "var(" + cssName(key) + ")" : resolve(key);
+  const aliases = Object.fromEntries(
+    Object.entries(studioAliases).map(([name, key]) => [name, reference(key)]),
+  );
+  for (const size of studioSpacing)
+    aliases["s" + size] = reference("space." + size);
+  for (const format of studioFormats) {
+    aliases["ratio-" + format] =
+      reference("format." + format + ".width") +
+      " / " +
+      reference("format." + format + ".height");
+  }
+  Object.assign(aliases, {
+    font: "var(--font-body)",
+    background: "var(--bg)",
+    foreground: "var(--text)",
+    primary: "var(--accent)",
+    secondary: "var(--surface)",
+    "secondary-foreground": "var(--text)",
+    "muted-foreground": "var(--muted)",
+    ring: "var(--accent)",
+  });
+
+  const formatSize = (format, side) =>
+    Number(resolve("format." + format + "." + side));
+  const numbers = (names) => names.map((name) => parseFloat(compatible(name)));
+  const firstFamily = (name) =>
+    compatible(name).split(",")[0].replaceAll('"', "");
+  const legacy = {
+    version: "2.0",
+    generatedFrom: "design-system/tokens",
+    brand: {
+      name: JSON.parse(resolve("identity.commercial-name")),
+      tagline: JSON.parse(resolve("identity.tagline")),
+      alternateName: JSON.parse(resolve("identity.concept-name")),
+    },
+    color: Object.fromEntries(
+      Object.entries({
+        background: "bg",
+        canvas: "canvas",
+        surface: "surface",
+        foreground: "text",
+        primary: "accent",
+        primaryForeground: "primary-foreground",
+        muted: "muted",
+        border: "border",
+        destructive: "destructive",
+        warning: "warning",
+        success: "success",
+        information: "information",
+      }).map(([name, alias]) => [name, compatible(alias)]),
+    ),
+    font: {
+      display: firstFamily("font-display"),
+      body: firstFamily("font-body"),
+      weights: [400, 500, 700, 900].map((weight) =>
+        Number(resolve("type.weight" + weight)),
+      ),
+    },
+    spacing: studioSpacing.map((size) => parseFloat(resolve("space." + size))),
+    radius: numbers([
+      "radius-sm",
+      "radius-md",
+      "radius-lg",
+      "radius-xl",
+      "radius-pill",
+    ]),
+    controlHeight: numbers(["height-sm", "height-md", "height-lg"]),
+    typeScale: numbers([
+      "text-xs",
+      "text-sm",
+      "text-base",
+      "text-lg",
+      "text-xl",
+      "text-2xl",
+      "text-display",
+    ]),
+    lineHeight: {
+      tight: Number(compatible("leading-tight")),
+      body: Number(compatible("leading-body")),
+    },
+    gradient: Object.fromEntries(
+      ["panel", "hero", "overlay"].map((name) => [
+        name,
+        compatible("gradient-" + name),
+      ]),
+    ),
+    formats: Object.fromEntries(
+      studioFormats.map((name) => [
+        name,
+        [formatSize(name, "width"), formatSize(name, "height")],
+      ]),
+    ),
+    motion: {
+      fast: parseFloat(compatible("duration-fast")),
+      normal: parseFloat(compatible("duration-normal")),
+    },
+  };
+  return {
+    css:
+      css +
+      ":root {\n" +
+      Object.entries(aliases)
+        .map(([name, value]) => "  --" + name + ": " + value + ";")
+        .join("\n") +
+      "\n}\n",
+    legacy,
+  };
 }
 
 function tokenizePrototype(source, palette) {
@@ -157,13 +331,14 @@ function tokenizePrototype(source, palette) {
 export async function generateTokens() {
   const tokens = new Map();
   const publicKeys = [];
+  const sourceLayers = {};
   for (const layer of layers) {
     const previous = tokens.size;
-    collect(
-      JSON.parse(await readFile(directory + "/" + layer + ".json", "utf8")),
-      [],
-      tokens,
+    const source = JSON.parse(
+      await readFile(directory + "/" + layer + ".json", "utf8"),
     );
+    sourceLayers[layer] = source;
+    collect(source, [], tokens);
     if (layer !== "primitives")
       publicKeys.push(...[...tokens.keys()].slice(previous));
   }
@@ -191,6 +366,7 @@ export async function generateTokens() {
     return "  " + name + ": " + value + ";";
   });
   const css = banner + ":root {\n" + declarations.join("\n") + "\n}\n";
+  const studio = projectStudio(tokens, css, publicKeys, cssName);
 
   // Match the baseline colors by role so editing a primitive still propagates.
   const baselineColors = {
@@ -207,6 +383,7 @@ export async function generateTokens() {
     "#303830": "tile-border",
     "#6c961c28": "tile-glow",
     "#b9ff0040": "hero-shadow",
+    "#ff9f91": "error",
   };
   const palette = new Map(
     Object.entries(baselineColors).map(([hex, role]) => [
@@ -224,8 +401,17 @@ export async function generateTokens() {
   );
   await Promise.all([
     writeFile("public/tokens.generated.css", css),
+    writeFile(
+      "public/tokens.generated.json",
+      JSON.stringify(sourceLayers, null, 2) + "\n",
+    ),
     writeFile("src/styles/tokens.generated.css", css),
     writeFile("src/styles/prototype.generated.css", banner + prototype),
+    writeFile("studio/foundations.generated.css", studio.css),
+    writeFile(
+      "design-system/tokens.json",
+      JSON.stringify(studio.legacy, null, 2) + "\n",
+    ),
   ]);
 }
 

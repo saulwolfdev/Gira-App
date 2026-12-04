@@ -56,3 +56,31 @@ Si hay que recuperar una publicación, confirmar con la persona responsable qué
 ## Storybook independiente
 
 `npm run storybook` inicia el catálogo en [el puerto 6006](http://localhost:6006). `npm run build-storybook` exporta el catálogo a `storybook-static/`. Para compartirlo externamente con aprobación, publicar ese directorio por separado en un sitio o preview dedicado. El build de la aplicación y el build de Storybook se ejecutan por separado.
+
+## Salida V3 del ecosistema
+
+```powershell
+npm run build:ecosystem
+npm run test:ecosystem
+npm run preview -- --ecosystem
+```
+
+La ruta de evaluación es http://127.0.0.1:4173/. El build sincroniza los tokens y ensambla los archivos en `ecosystem/`. Storybook se exporta a `storybook-static/` y se copia a `ecosystem/storybook/` cuando su build pasa. Ante un fallo de Storybook, la aplicación se puede revisar igualmente y su prueba de ruta informa la ausencia.
+
+| Ruta V3 | Superficie |
+| --- | --- |
+| `/` | Home React. |
+| `/admin/` | Panel simulado V7. Su ruta histórica `/admin.html` también existe. |
+| `/mock/` | Índice HTML, cliente y administrador históricos. |
+| `/lab/` | Exploraciones React e Image Lab. |
+| `/studio/` | Editor de marca y plantillas. |
+| `/design-system/` | Galería pública y contrato de marca. |
+| `/storybook/` | Documentación estática de componentes. |
+| `/workflow/` | Mapa navegable de escenarios comerciales. |
+| `/dev-hub/` | Central de accesos y descarga de tokens. |
+
+`/index.html` redirige al cliente HTML. `/react/*` conserva el acceso a la ruta equivalente en la raíz. Las reglas de Netlify salen del mismo mapa que usa la preview local. El contexto **Deploy Preview** usa `ecosystem/`. La configuración de producción conserva su salida anterior hasta validar y autorizar el cambio de raíz.
+
+Para generar un [borrador manual de Netlify](#borrador-manual-en-netlify) con V3, seguí el mismo procedimiento con `npm run build:ecosystem` y `--dir ecosystem`. La separación permite validar rutas antes de solicitar publicación de producción.
+
+El catálogo temporal de la versión pública está en [gira-app.netlify.app/storybook/](https://gira-app.netlify.app/storybook/). Se incorporó mediante un deploy manual de Netlify que conservó el manifiesto de los archivos ya publicados. El siguiente deploy automático del sitio estable puede reemplazarlo. El paquete V3 incluye el catálogo en esa ruta cuando su compilación termina correctamente.

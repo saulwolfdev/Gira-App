@@ -87,6 +87,38 @@
     "commerce-overlay": {
       "$type": "color",
       "$value": "{palette.overlay}"
+    },
+    "studio-background": {
+      "$type": "color",
+      "$value": "{palette.studioBackground}"
+    },
+    "studio-surface": {
+      "$type": "color",
+      "$value": "{palette.studioSurface}"
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{palette.success}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{palette.warning}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{palette.error}"
+    },
+    "information": {
+      "$type": "color",
+      "$value": "{palette.information}"
+    },
+    "data-cyan": {
+      "$type": "color",
+      "$value": "{palette.dataCyan}"
+    },
+    "data-violet": {
+      "$type": "color",
+      "$value": "{palette.dataViolet}"
     }
   },
   "space": {
@@ -169,6 +201,14 @@
     "logo-weight": {
       "$type": "fontWeight",
       "$value": "{type.displayWeight}"
+    },
+    "studio-display": {
+      "$type": "fontFamily",
+      "$value": "{type.studioDisplayFamily}"
+    },
+    "studio-body": {
+      "$type": "fontFamily",
+      "$value": "{type.studioBodyFamily}"
     }
   },
   "radius": {
@@ -249,6 +289,10 @@
     "heading-line": {
       "$type": "number",
       "$value": "{type.headingLine}"
+    },
+    "studio-tight": {
+      "$type": "number",
+      "$value": "{type.studioTight}"
     }
   },
   "gradient": {
@@ -271,6 +315,18 @@
     "commerce-product": {
       "$type": "gradient",
       "$value": "radial-gradient(ellipse at center, color-mix(in srgb, {color.accent} 23%, transparent), transparent 70%)"
+    },
+    "studio-panel": {
+      "$type": "gradient",
+      "$value": "linear-gradient(130deg,{palette.studioGradientLight},{palette.studioGradientDark})"
+    },
+    "studio-hero": {
+      "$type": "gradient",
+      "$value": "radial-gradient(ellipse at 95% 45%,{color.hero-glow},transparent 62%)"
+    },
+    "studio-overlay": {
+      "$type": "gradient",
+      "$value": "linear-gradient(transparent,{color.studio-background})"
     }
   },
   "shadow": {
@@ -281,6 +337,14 @@
     "commerce-contact": {
       "$type": "shadow",
       "$value": "0 6px 16px {palette.shadowContact}"
+    },
+    "studio-product": {
+      "$type": "shadow",
+      "$value": "0 12px 24px {palette.studioProductShadow}"
+    },
+    "studio-overlay": {
+      "$type": "shadow",
+      "$value": "0 16px 48px {palette.studioOverlayShadow}"
     }
   },
   "motion": {
@@ -296,6 +360,90 @@
       "$value": {
         "value": 220,
         "unit": "ms"
+      }
+    },
+    "studio-fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      }
+    },
+    "studio-normal": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      }
+    },
+    "studio-ease": {
+      "$type": "cubicBezier",
+      "$value": [0.2, 0.8, 0.2, 1]
+    }
+  },
+  "identity": {
+    "commercial-name": {
+      "$type": "string",
+      "$value": "GIRA"
+    },
+    "concept-name": {
+      "$type": "string",
+      "$value": "Wolf Night"
+    },
+    "tagline": {
+      "$type": "string",
+      "$value": "Que la noche no se corte."
+    }
+  },
+  "format": {
+    "feed": {
+      "width": {
+        "$type": "number",
+        "$value": 1080
+      },
+      "height": {
+        "$type": "number",
+        "$value": 1350
+      }
+    },
+    "story": {
+      "width": {
+        "$type": "number",
+        "$value": 1080
+      },
+      "height": {
+        "$type": "number",
+        "$value": 1920
+      }
+    },
+    "square": {
+      "width": {
+        "$type": "number",
+        "$value": 1080
+      },
+      "height": {
+        "$type": "number",
+        "$value": 1080
+      }
+    },
+    "banner": {
+      "width": {
+        "$type": "number",
+        "$value": 1200
+      },
+      "height": {
+        "$type": "number",
+        "$value": 630
+      }
+    },
+    "cover": {
+      "width": {
+        "$type": "number",
+        "$value": 820
+      },
+      "height": {
+        "$type": "number",
+        "$value": 312
       }
     }
   }

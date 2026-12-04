@@ -95,6 +95,54 @@
     "overlay": {
       "$type": "color",
       "$value": "#090c0fcc"
+    },
+    "studioBackground": {
+      "$type": "color",
+      "$value": "#080b0b"
+    },
+    "studioSurface": {
+      "$type": "color",
+      "$value": "#191e1b"
+    },
+    "studioGradientLight": {
+      "$type": "color",
+      "$value": "#1a1f1c"
+    },
+    "studioGradientDark": {
+      "$type": "color",
+      "$value": "#121615"
+    },
+    "studioProductShadow": {
+      "$type": "color",
+      "$value": "#00000099"
+    },
+    "studioOverlayShadow": {
+      "$type": "color",
+      "$value": "#00000088"
+    },
+    "success": {
+      "$type": "color",
+      "$value": "#8ce7a4"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "#ffcf70"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "#ff9f91"
+    },
+    "information": {
+      "$type": "color",
+      "$value": "#9dccff"
+    },
+    "dataCyan": {
+      "$type": "color",
+      "$value": "#75dad6"
+    },
+    "dataViolet": {
+      "$type": "color",
+      "$value": "#c7afff"
     }
   },
   "size": {
@@ -307,6 +355,13 @@
         "value": 999,
         "unit": "px"
       }
+    },
+    "px13": {
+      "$type": "dimension",
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      }
     }
   },
   "type": {
@@ -340,6 +395,34 @@
     "headingLine": {
       "$type": "number",
       "$value": 1.14
+    },
+    "studioDisplayFamily": {
+      "$type": "fontFamily",
+      "$value": ["Barlow Condensed", "Roboto", "Arial", "sans-serif"]
+    },
+    "studioBodyFamily": {
+      "$type": "fontFamily",
+      "$value": ["Roboto", "Arial", "sans-serif"]
+    },
+    "studioTight": {
+      "$type": "number",
+      "$value": 1.06
+    },
+    "weight400": {
+      "$type": "fontWeight",
+      "$value": 400
+    },
+    "weight500": {
+      "$type": "fontWeight",
+      "$value": 500
+    },
+    "weight700": {
+      "$type": "fontWeight",
+      "$value": 700
+    },
+    "weight900": {
+      "$type": "fontWeight",
+      "$value": 900
     }
   }
 }

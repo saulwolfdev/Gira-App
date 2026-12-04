@@ -1,9 +1,10 @@
+import tokens from "../../../design-system/tokens/semantic.json";
 import type { Metadata } from "next";
 import { CommandCopy } from "./command-copy";
 import styles from "./hub.module.css";
 
 export const metadata: Metadata = {
-  title: "Developer Hub · GIRA",
+  title: "Developer Hub · " + tokens.identity["commercial-name"].$value,
   description: "Entornos de desarrollo y documentación técnica de GIRA.",
   robots: { index: false, follow: false },
 };
@@ -36,12 +37,16 @@ export default function DeveloperHubPage() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const designSystem = basePath + "/dev-hub/design-system/";
   const storybook = "http://127.0.0.1:6006/";
-  const preview = "http://127.0.0.1:4173/react/";
+  const ecosystem = process.env.NEXT_PUBLIC_GIRA_ECOSYSTEM === "1";
+  const preview = "http://127.0.0.1:4173/";
 
   return (
     <main className={styles.page}>
       <h1>Developer Hub</h1>
-      <p>Entornos de desarrollo de GIRA / Wolf Night.</p>
+      <p>
+        Entornos de {tokens.identity["commercial-name"].$value} /{" "}
+        {tokens.identity["concept-name"].$value}.
+      </p>
       <section aria-labelledby="hub-start">
         <h2 id="hub-start">Arranque rápido</h2>
         <CommandCopy command="npm run dev:all" />
@@ -57,7 +62,13 @@ export default function DeveloperHubPage() {
               description: "Entrada comercial en React.",
             },
             {
-              title: "Aplicación comercial",
+              title: "Workflow",
+              href: basePath + "/workflow/",
+              description:
+                "Recorrido de compra, decisiones y escenarios del simulador.",
+            },
+            {
+              title: "Aplicación simulada",
               href: basePath ? "/" : "/design-lab/cliente.html?view=home",
               description: basePath
                 ? "Entrada HTML en la raíz de esta preview."
@@ -121,8 +132,9 @@ export default function DeveloperHubPage() {
             },
             {
               title: "Brand Studio",
-              href: basePath + "/brand-studio/index.html",
-              description: "Variantes de marca y recursos reutilizables.",
+              href: "/studio/",
+              description:
+                "Editor de plantillas con exportación PNG y proyectos recuperables.",
             },
             {
               title: "Documentación",
@@ -134,17 +146,68 @@ export default function DeveloperHubPage() {
       </section>
 
       <section aria-labelledby="hub-development">
-        <h2 id="hub-development">Entornos locales</h2>
+        <h2 id="hub-development">Entornos y publicación</h2>
+        <DestinationList
+          destinations={[
+            {
+              title: "GIRA público",
+              href: "https://gira-app.netlify.app/",
+              description: "Versión pública estable.",
+            },
+            {
+              title: "Storybook público",
+              href: "https://gira-app.netlify.app/storybook/",
+              description:
+                "Publicación temporal del catálogo en el dominio GIRA.",
+            },
+            {
+              title: "GitHub",
+              href: "https://github.com/saulwolfdev/Gira-App",
+              description: "Repositorio y cambios versionados.",
+            },
+            {
+              title: "Netlify",
+              href: "https://app.netlify.com/projects/gira-app/deploys",
+              description: "Historial de deploys y publicación.",
+            },
+            {
+              title: "Sistema de diseño público",
+              href: "/design-system/",
+              description: "Galería HTML y tokens de marca.",
+            },
+            {
+              title: "Canva",
+              href: "/studio/",
+              description:
+                "Handoff por plantilla. Requiere un enlace de diseño autorizado para continuar en Canva.",
+            },
+          ]}
+        />
+        <h3>Descargar tokens</h3>
+        <ul>
+          <li>
+            <a href={basePath + "/tokens.generated.css"} download>
+              Variables CSS
+            </a>
+          </li>
+          <li>
+            <a href={basePath + "/tokens.generated.json"} download>
+              Contrato JSON
+            </a>
+          </li>
+        </ul>
         <DestinationList
           destinations={[
             {
               title: "Storybook",
-              href: storybook,
-              description: "Catálogo independiente en el equipo de desarrollo.",
+              href: ecosystem ? "/storybook/" : storybook,
+              description: ecosystem
+                ? "Documentación de componentes en esta salida cuando el build de Storybook está disponible."
+                : "Catálogo independiente en el equipo de desarrollo.",
             },
             {
               title: "Preview estática",
-              href: preview,
+              href: preview + (ecosystem ? "" : "react/"),
               description: "Home React en la compilación local de la preview.",
             },
           ]}
@@ -162,6 +225,8 @@ export default function DeveloperHubPage() {
             "npm run build",
             "npm run build-storybook",
             "npm run build:preview",
+            "npm run build:ecosystem",
+            "npm run preview -- --ecosystem",
             "npm run preview",
           ].map((command) => (
             <CommandCopy key={command} command={command} />

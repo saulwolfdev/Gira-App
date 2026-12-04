@@ -6,13 +6,17 @@ import { generateTokens, resolveToken } from "../scripts/generate-tokens.mjs";
 
 test("los espacios, el color y la tipografía del prototipo llegan a los estilos compartidos", async () => {
   await generateTokens();
-  const [react, shared, prototype] = await Promise.all(
-    [
-      "src/styles/tokens.generated.css",
-      "public/tokens.generated.css",
-      "src/styles/prototype.generated.css",
-    ].map((file) => readFile(file, "utf8")),
-  );
+  const [react, shared, prototype, studio, canonical, legacy] =
+    await Promise.all(
+      [
+        "src/styles/tokens.generated.css",
+        "public/tokens.generated.css",
+        "src/styles/prototype.generated.css",
+        "studio/foundations.generated.css",
+        "public/tokens.generated.json",
+        "design-system/tokens.json",
+      ].map((file) => readFile(file, "utf8")),
+    );
   assert.equal(react, shared);
   assert.match(react, /--color-accent: #[a-f0-9]+;/i);
   assert.match(react, /--font-body: .+;/);
@@ -24,6 +28,24 @@ test("los espacios, el color y la tipografía del prototipo llegan a los estilos
     prototype,
     /radial-gradient\(ellipse at 95% 45%,var\(--color-hero-glow\)/,
   );
+  assert.match(studio, /--accent: var\(--color-accent\);/);
+  assert.match(studio, /--font-body: var\(--font-studio-body\);/);
+  const exported = JSON.parse(canonical);
+  const historical = JSON.parse(legacy);
+  assert.equal(
+    historical.brand.name,
+    exported.semantic.identity["commercial-name"].$value,
+  );
+  assert.equal(
+    historical.color.primary,
+    exported.primitives.palette.lime.$value,
+  );
+  for (const [name, format] of Object.entries(exported.semantic.format)) {
+    assert.deepEqual(historical.formats[name], [
+      format.width.$value,
+      format.height.$value,
+    ]);
+  }
 });
 
 test("el generador rechaza referencias circulares, ausentes y de otro tipo", () => {

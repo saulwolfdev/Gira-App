@@ -20,3 +20,9 @@ public/design-lab/styles.css
 public/tokens.generated.css
 src/styles/*.generated.css
 public/favicon.ico
+
+# Ecosistema y superficies copiadas por prepare
+ecosystem/
+public/studio/
+public/design-system/
+public/tokens.generated.json

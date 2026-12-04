@@ -11,6 +11,12 @@ const palette = [
   ["Texto", "--color-commerce-text"],
   ["Texto secundario", "--color-commerce-secondary"],
   ["Texto atenuado", "--color-commerce-muted"],
+  ["Éxito", "--color-success"],
+  ["Atención", "--color-warning"],
+  ["Error", "--color-error"],
+  ["Información", "--color-information"],
+  ["Datos · serie 1", "--color-data-cyan"],
+  ["Datos · serie 2", "--color-data-violet"],
 ] as const;
 
 const typeScale = [
@@ -47,15 +53,29 @@ function Palette() {
 }
 
 function Typography() {
+  const [proposal, setProposal] = useState(false);
   return (
     <>
       <h2>Escala tipográfica</h2>
+      <button
+        type="button"
+        className="foundations-toggle"
+        aria-pressed={proposal}
+        onClick={() => setProposal((previous) => !previous)}
+      >
+        Ver propuesta Barlow Condensed y Roboto
+      </button>
       <dl className="foundations-type">
         {typeScale.map(([label, token, sample], index) => (
           <div key={token}>
             <dt>{label}</dt>
             <dd
               style={{
+                fontFamily: proposal
+                  ? index < 5
+                    ? "var(--font-studio-display)"
+                    : "var(--font-studio-body)"
+                  : "var(--font-body)",
                 fontSize: `var(--type-${token})`,
                 fontStyle: index < 2 ? "italic" : "normal",
                 fontWeight: index < 5 ? "var(--type-display-weight)" : "normal",

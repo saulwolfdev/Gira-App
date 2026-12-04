@@ -1,7 +1,10 @@
+import tokens from "../../../design-system/tokens/semantic.json";
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "../../components/ui/icon";
 import { StoreCartLink } from "./store-controls";
 import "../../styles/store.css";
+
+const brand = tokens.identity["commercial-name"].$value;
 
 type StoreSection = "home" | "products" | "offers" | "cart";
 
@@ -52,9 +55,9 @@ export function StoreShell({
             <a
               href={basePath + "/"}
               className="store-logo"
-              aria-label="Gira, inicio"
+              aria-label={brand + ", inicio"}
             >
-              Gira
+              {brand.toLocaleLowerCase("es-AR")}
             </a>
           )}
         </div>

@@ -1,0 +1,303 @@
+{
+  "version": 3,
+  "coordinates": "normalized-top-left",
+  "formats": {
+    "312": {
+      "label": "Facebook portada",
+      "dimensions": "cover"
+    },
+    "630": {
+      "label": "Facebook horizontal",
+      "dimensions": "banner"
+    },
+    "1080": {
+      "label": "Instagram / Facebook",
+      "dimensions": "square"
+    },
+    "1350": {
+      "label": "Feed",
+      "dimensions": "feed"
+    },
+    "1920": {
+      "label": "Story / Reel",
+      "dimensions": "story"
+    }
+  },
+  "formatOrder": ["1350", "1920", "1080", "630", "312"],
+  "roles": {
+    "canvas": "--bg",
+    "foreground": "--text",
+    "muted": "--muted",
+    "accent": "--accent",
+    "display": "--font-display",
+    "body": "--font-body"
+  },
+  "layers": [
+    {
+      "id": "canvas",
+      "kind": "fill",
+      "color": "canvas",
+      "order": 0
+    },
+    {
+      "id": "background",
+      "kind": "image",
+      "asset": "background",
+      "fit": "cover",
+      "order": 1
+    },
+    {
+      "id": "gradient",
+      "kind": "gradient",
+      "color": "accent",
+      "order": 2
+    },
+    {
+      "id": "light",
+      "kind": "radial",
+      "color": "accent",
+      "order": 3
+    },
+    {
+      "id": "product",
+      "kind": "image",
+      "asset": "product",
+      "order": 4
+    },
+    {
+      "id": "logo",
+      "kind": "text",
+      "style": "display",
+      "color": "accent",
+      "order": 5
+    },
+    {
+      "id": "headline",
+      "kind": "text",
+      "style": "display",
+      "color": "foreground",
+      "order": 6
+    },
+    {
+      "id": "subtitle",
+      "kind": "text",
+      "style": "body",
+      "color": "muted",
+      "order": 7
+    },
+    {
+      "id": "price",
+      "kind": "text",
+      "style": "display",
+      "color": "accent",
+      "order": 8
+    },
+    {
+      "id": "cta",
+      "kind": "text",
+      "style": "body",
+      "color": "foreground",
+      "order": 9
+    },
+    {
+      "id": "age",
+      "kind": "text",
+      "style": "body",
+      "color": "muted",
+      "order": 10
+    }
+  ],
+  "layouts": {
+    "editorial": {
+      "align": "left",
+      "text": [0.07, 0.27, 0.54],
+      "product": [0.78, 0.84],
+      "halo": [0.77, 0.57, 0.7],
+      "logo": [0.07, 0.05],
+      "footer": [0.07, 0.86],
+      "display": 0.115
+    },
+    "manifesto": {
+      "align": "center",
+      "text": [0.12, 0.28, 0.76],
+      "product": [0.5, 0.74],
+      "halo": [0.47, 0.36, 0.68],
+      "logo": [0.12, 0.07],
+      "footer": [0.12, 0.82],
+      "display": 0.132
+    },
+    "showcase": {
+      "align": "left",
+      "text": [0.07, 0.26, 0.48],
+      "product": [0.76, 0.88],
+      "halo": [0.79, 0.64, 0.61],
+      "logo": [0.07, 0.055],
+      "footer": [0.07, 0.82],
+      "display": 0.11
+    },
+    "pack": {
+      "align": "right",
+      "text": [0.45, 0.27, 0.49],
+      "product": [0.26, 0.86],
+      "halo": [0.26, 0.58, 0.63],
+      "logo": [0.07, 0.05],
+      "footer": [0.45, 0.84],
+      "display": 0.114
+    },
+    "info": {
+      "align": "left",
+      "text": [0.095, 0.33, 0.74],
+      "product": [0.78, 0.82],
+      "halo": [0.94, 0.54, 0.62],
+      "logo": [0.095, 0.07],
+      "footer": [0.095, 0.84],
+      "display": 0.1
+    }
+  },
+  "templates": [
+    {
+      "id": "posicionamiento",
+      "label": "Posicionamiento",
+      "layout": "manifesto",
+      "copy": {
+        "headline": "Que la noche\nno se corte.",
+        "subtitle": "Una nueva forma de seguir la gira.",
+        "price": "",
+        "cta": "Muy pronto"
+      },
+      "canva": {}
+    },
+    {
+      "id": "situacion",
+      "label": "Situación cotidiana",
+      "layout": "editorial",
+      "copy": {
+        "headline": "¿Se terminó\nla birra?",
+        "subtitle": "La noche todavía tiene mucho por delante.",
+        "price": "",
+        "cta": "Próximamente"
+      },
+      "canva": {}
+    },
+    {
+      "id": "producto",
+      "label": "Producto",
+      "layout": "showcase",
+      "copy": {
+        "headline": "Bien fría.",
+        "subtitle": "Tu cerveza favorita, en packs.",
+        "price": "",
+        "cta": "Muy pronto"
+      },
+      "canva": {}
+    },
+    {
+      "id": "combo",
+      "label": "Combo",
+      "layout": "pack",
+      "copy": {
+        "headline": "La gira\nsigue.",
+        "subtitle": "Packs de 3, 6 o 12.",
+        "price": "",
+        "cta": "Conocé GIRA"
+      },
+      "canva": {}
+    },
+    {
+      "id": "experiencia",
+      "label": "Experiencia digital",
+      "layout": "info",
+      "copy": {
+        "headline": "Elegí. Pedí.\nSeguí.",
+        "subtitle": "Una experiencia simple desde tu celular.",
+        "price": "",
+        "cta": "Próximamente"
+      },
+      "canva": {}
+    },
+    {
+      "id": "prelanzamiento",
+      "label": "Prelanzamiento",
+      "layout": "manifesto",
+      "copy": {
+        "headline": "Se viene\nGIRA.",
+        "subtitle": "Delivery nocturno · Zona Norte.",
+        "price": "",
+        "cta": "Muy pronto"
+      },
+      "canva": {}
+    },
+    {
+      "id": "horarios",
+      "label": "Horarios",
+      "layout": "info",
+      "copy": {
+        "headline": "La noche tiene horario.",
+        "subtitle": "Delivery nocturno.",
+        "price": "",
+        "cta": "Consultá disponibilidad"
+      },
+      "canva": {}
+    },
+    {
+      "id": "cobertura",
+      "label": "Cobertura",
+      "layout": "editorial",
+      "copy": {
+        "headline": "GIRA en Zona Norte.",
+        "subtitle": "Consultá si llegamos a tu barrio.",
+        "price": "",
+        "cta": "Muy pronto"
+      },
+      "canva": {}
+    },
+    {
+      "id": "disponibilidad",
+      "label": "Disponibilidad",
+      "layout": "showcase",
+      "copy": {
+        "headline": "Tu pack favorito.",
+        "subtitle": "Consultá disponibilidad de productos.",
+        "price": "",
+        "cta": "GIRA"
+      },
+      "canva": {}
+    },
+    {
+      "id": "como-pedir",
+      "label": "Cómo pedir",
+      "layout": "info",
+      "copy": {
+        "headline": "Tres pasos.",
+        "subtitle": "Elegí tu pack, indicá tu dirección y confirmá.",
+        "price": "",
+        "cta": "Conocé GIRA"
+      },
+      "canva": {}
+    },
+    {
+      "id": "pago",
+      "label": "Medios de pago",
+      "layout": "info",
+      "copy": {
+        "headline": "Simple y directo.",
+        "subtitle": "Consultá los medios de pago disponibles.",
+        "price": "",
+        "cta": "GIRA"
+      },
+      "canva": {}
+    },
+    {
+      "id": "recordatorio",
+      "label": "Recordatorio",
+      "layout": "manifesto",
+      "copy": {
+        "headline": "Que siga la gira.",
+        "subtitle": "Guardá este contacto para cuando lo necesites.",
+        "price": "",
+        "cta": "Muy pronto"
+      },
+      "canva": {}
+    }
+  ]
+}
