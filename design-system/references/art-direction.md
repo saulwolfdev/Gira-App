@@ -17,8 +17,8 @@ La Home comercial de GIRA usa superficies carbón, luz ambiental contenida y ace
 
 | Referencia | Uso |
 | --- | --- |
-| [Serie oscura Brahma](visual/07-serie-oscura-brahma.png) | Continuidad entre portada, catálogo y detalle a través de la escala de la botella, los contrastes y la reserva de espacio negativo. |
-| [Exploración de composición amarilla](visual/08-exploracion-composicion-amarilla.jpg) | Extracción de principios de superposición, escala y profundidad. La paleta comercial de GIRA sigue siendo carbón y lima. |
+| [Serie oscura Brahma](../../docs/design/references/gira-primary-visual-reference.png) | Continuidad entre portada, catálogo y detalle a través de la escala de la botella, los contrastes y la reserva de espacio negativo. |
+| [Exploración de composición amarilla](../../docs/design/references/gira-composition-reference.jpg) | Extracción de principios de superposición, escala y profundidad. La paleta comercial de GIRA sigue siendo carbón y lima. |
 | [Exploración con transición clara](visual/09-exploracion-transicion-clara.png) | Referencia de jerarquía editorial y espacio negativo. La propuesta de tema claro queda fuera de esta iteración. |
 
 ## Traducción a la interfaz

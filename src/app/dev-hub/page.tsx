@@ -33,206 +33,101 @@ function DestinationList({ destinations }: { destinations: Destination[] }) {
   );
 }
 
-export default function DeveloperHubPage() {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  const designSystem = basePath + "/dev-hub/design-system/";
-  const storybook = "http://127.0.0.1:6006/";
-  const ecosystem = process.env.NEXT_PUBLIC_GIRA_ECOSYSTEM === "1";
-  const preview = "http://127.0.0.1:4173/";
+const destinations = [
+  ["/", "Aplicación React", "Tienda de GIRA."],
+  ["/admin/", "Administración", "Operaciones simuladas."],
+  ["/mock/", "HTML Mock", "Prototipo navegable."],
+  ["/lab/", "Design Lab", "Exploraciones React e Image Lab."],
+  ["/studio/", "Brand Studio", "Composición y exportación de campañas."],
+  ["/design-system/", "Design System", "Fundamentos y componentes."],
+  ["/storybook/", "Storybook", "Componentes, variantes y estados."],
+  ["/workflow/", "Workflow", "Mapa de compra, entrega y operaciones."],
+  ["/dev-hub/", "Developer Hub", "Accesos y comandos."],
+] as const;
 
+export default function DeveloperHubPage() {
   return (
     <main className={styles.page}>
       <h1>Developer Hub</h1>
-      <p>
-        Entornos de {tokens.identity["commercial-name"].$value} /{" "}
-        {tokens.identity["concept-name"].$value}.
-      </p>
-      <section aria-labelledby="hub-start">
-        <h2 id="hub-start">Arranque rápido</h2>
-        <CommandCopy command="npm run dev:all" />
+      <section aria-labelledby="hub-public">
+        <h2 id="hub-public">Entornos públicos</h2>
+        <DestinationList
+          destinations={destinations.map(([route, title, description]) => ({
+            title,
+            description,
+            href: "https://gira-app.netlify.app" + route,
+          }))}
+        />
       </section>
-
-      <section aria-labelledby="hub-product">
-        <h2 id="hub-product">Producto y prototipos</h2>
+      <section aria-labelledby="hub-local">
+        <h2 id="hub-local">Entornos locales</h2>
         <DestinationList
           destinations={[
             {
-              title: "Home React",
-              href: basePath + "/",
-              description: "Entrada comercial en React.",
+              title: "Aplicación React",
+              href: "http://localhost:3000/",
+              description: "Servidor de desarrollo.",
             },
             {
-              title: "Workflow",
-              href: basePath + "/workflow/",
-              description:
-                "Recorrido de compra, decisiones y escenarios del simulador.",
+              title: "Storybook",
+              href: "http://localhost:6006/",
+              description: "Desarrollo de componentes.",
             },
             {
-              title: "Aplicación simulada",
-              href: basePath ? "/" : "/design-lab/cliente.html?view=home",
-              description: basePath
-                ? "Entrada HTML en la raíz de esta preview."
-                : "Inicio del simulador comercial.",
-            },
-            {
-              title: "Prototipos HTML",
-              href: basePath + "/design-lab/index.html",
-              description: "Índice de prototipos y escenarios UX.",
-            },
-            {
-              title: "Simulador de compra",
-              href: basePath + "/design-lab/cliente.html?view=catalog",
-              description: "Catálogo, combos y compra de demostración.",
-            },
-            {
-              title: "Administrador mock",
-              href: basePath + "/design-lab/admin.html",
-              description:
-                "Administración del simulador con datos de demostración.",
+              title: "Ecosistema",
+              href: "http://127.0.0.1:4173/",
+              description: "Exportación estática completa.",
             },
           ]}
         />
       </section>
-
-      <section aria-labelledby="hub-design">
-        <h2 id="hub-design">Diseño y componentes</h2>
+      <section aria-labelledby="hub-external">
+        <h2 id="hub-external">Servicios</h2>
         <DestinationList
           destinations={[
-            {
-              title: "Design Lab",
-              href: basePath + "/lab/",
-              description: "Exploraciones con componentes reales.",
-            },
-            {
-              title: "Design System",
-              href: designSystem,
-              description: "Especificaciones y referencias del sistema.",
-            },
-            {
-              title: "Foundations",
-              href: designSystem + "#foundations",
-              description:
-                "Identidad, layout, interacción y tratamiento fotográfico.",
-            },
-            {
-              title: "Design Tokens",
-              href: designSystem + "#tokens",
-              description: "Primitivos, semánticos y de componente.",
-            },
-            {
-              title: "UI Library",
-              href: designSystem + "#ui-library",
-              description: "Contratos, patrones y demos de componentes.",
-            },
-            {
-              title: "Image System",
-              href: basePath + "/lab/images/",
-              description:
-                "Image Lab para comparar un recurso en distintos contextos.",
-            },
-            {
-              title: "Brand Studio",
-              href: "/studio/",
-              description:
-                "Editor de plantillas con exportación PNG y proyectos recuperables.",
-            },
-            {
-              title: "Documentación",
-              href: designSystem + "#documentation",
-              description: "Guía de VS Code, arquitectura y publicación.",
-            },
-          ]}
-        />
-      </section>
-
-      <section aria-labelledby="hub-development">
-        <h2 id="hub-development">Entornos y publicación</h2>
-        <DestinationList
-          destinations={[
-            {
-              title: "GIRA público",
-              href: "https://gira-app.netlify.app/",
-              description: "Versión pública estable.",
-            },
-            {
-              title: "Storybook público",
-              href: "https://gira-app.netlify.app/storybook/",
-              description:
-                "Catálogo de componentes en el dominio público de GIRA.",
-            },
             {
               title: "GitHub",
               href: "https://github.com/saulwolfdev/Gira-App",
-              description: "Repositorio y cambios versionados.",
+              description: "Repositorio fuente.",
             },
             {
               title: "Netlify",
               href: "https://app.netlify.com/projects/gira-app/deploys",
-              description: "Historial de deploys y publicación.",
-            },
-            {
-              title: "Sistema de diseño público",
-              href: "/design-system/",
-              description: "Galería HTML y tokens de marca.",
+              description: "Historial de despliegues.",
             },
             {
               title: "Canva",
-              href: "/studio/",
-              description:
-                "Handoff por plantilla. Requiere un enlace de diseño autorizado para continuar en Canva.",
+              href: "https://www.canva.com/folder/FAHcyBhzPew",
+              description: "Carpeta GIRA-BRAND.",
             },
           ]}
         />
-        <h3>Descargar tokens</h3>
+      </section>
+      <details>
+        <summary>Comandos y rutas secundarias</summary>
+        <CommandCopy command="npm run dev:all" />
+        <CommandCopy command="npm run build:ecosystem" />
+        <CommandCopy command="npm run preview -- --ecosystem" />
         <ul>
           <li>
-            <a href={basePath + "/tokens.generated.css"} download>
-              Variables CSS
+            <a
+              href={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/lab/images/"}
+            >
+              Image Lab
             </a>
           </li>
           <li>
-            <a href={basePath + "/tokens.generated.json"} download>
-              Contrato JSON
+            <a
+              href={
+                (process.env.NEXT_PUBLIC_BASE_PATH ?? "") +
+                "/dev-hub/design-system/"
+              }
+            >
+              Documentación React del Design System
             </a>
           </li>
         </ul>
-        <DestinationList
-          destinations={[
-            {
-              title: "Storybook",
-              href: ecosystem ? "/storybook/" : storybook,
-              description: ecosystem
-                ? "Documentación de componentes en esta salida cuando el build de Storybook está disponible."
-                : "Catálogo independiente en el equipo de desarrollo.",
-            },
-            {
-              title: "Preview estática",
-              href: preview + (ecosystem ? "" : "react/"),
-              description: "Home React en la compilación local de la preview.",
-            },
-          ]}
-        />
-        <div className={styles.commands}>
-          {[
-            "npm install",
-            "npm run dev",
-            "npm run storybook",
-            "npm run tokens:generate",
-            "npm run tokens:watch",
-            "npm run lint",
-            "npm run typecheck",
-            "npm run test",
-            "npm run build",
-            "npm run build-storybook",
-            "npm run build:preview",
-            "npm run build:ecosystem",
-            "npm run preview -- --ecosystem",
-            "npm run preview",
-          ].map((command) => (
-            <CommandCopy key={command} command={command} />
-          ))}
-        </div>
-      </section>
+      </details>
     </main>
   );
 }

@@ -53,3 +53,48 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-block: var(--space-16);
+}
+.controls button,
+.controls select,
+.graph button {
+  min-height: 44px;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-12);
+  background: var(--color-commerce-surface);
+  color: var(--color-commerce-text);
+  border: 1px solid var(--color-commerce-border);
+}
+.viewport {
+  height: min(62vh, 680px);
+  overflow: auto;
+  border: 1px solid var(--color-commerce-border);
+  border-radius: var(--radius-16);
+}
+.graph {
+  width: 840px;
+  padding: var(--space-24);
+}
+.graphRow {
+  display: grid;
+  grid-template-columns: 270px 50px 150px;
+  align-items: center;
+  gap: var(--space-8);
+  position: relative;
+  padding-block: 14px;
+}
+.graphRow:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  left: 125px;
+  bottom: -8px;
+  color: var(--color-accent);
+}
+.graphRow button[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WorkflowMap } from "./workflow-map";
 import styles from "./workflow.module.css";
 
 export const metadata: Metadata = {
@@ -153,35 +154,7 @@ export default function WorkflowPage() {
         Recorré las etapas de cliente y administración. Las pantallas React y el
         simulador comparten el carrito dentro de la misma pestaña y origen.
       </p>
-      <nav aria-label="Etapas del flujo">
-        {phases.map((phase, index) => (
-          <a key={phase.name} href={"#etapa-" + (index + 1)}>
-            {phase.name}
-          </a>
-        ))}
-      </nav>
-
-      {phases.map((phase, index) => (
-        <section key={phase.name} id={"etapa-" + (index + 1)}>
-          <h2>{phase.name}</h2>
-          <ol>
-            {phase.steps.map((step) => (
-              <li key={step.name}>
-                <strong>{step.name}</strong>
-                <small>{step.status}</small>
-                <p>{step.description}</p>
-                <details>
-                  <summary>Alternativas y errores</summary>
-                  <p>{step.alternate}</p>
-                </details>
-                <a href={basePath + step.route}>
-                  Abrir {step.name.toLowerCase()}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
+      <WorkflowMap phases={phases} basePath={basePath} />
     </main>
   );
 }

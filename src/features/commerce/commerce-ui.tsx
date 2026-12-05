@@ -12,6 +12,7 @@ import {
   formatPrice,
   isPackSize,
   packPrice,
+  activeProducts,
   packSizes,
   productHref,
   products,
@@ -117,7 +118,7 @@ export function Catalog({ basePath }: { basePath: string }) {
   const state = useCommerceState();
   const [search, setSearch] = useState("");
   const normalize = (value: string) => value.trim().toLocaleLowerCase("es-AR");
-  const selection = products.filter((product) =>
+  const selection = activeProducts.filter((product) =>
     normalize(product.name).includes(normalize(search)),
   );
 
@@ -181,13 +182,9 @@ export function Catalog({ basePath }: { basePath: string }) {
   );
 }
 
-const combos: { product: Product; size: PackSize }[] = [
-  { product: products[1], size: 6 },
-  { product: products[0], size: 3 },
-  { product: products[1], size: 12 },
-  { product: products[4], size: 3 },
-  { product: products[0], size: 6 },
-];
+const combos = activeProducts.flatMap((product) =>
+  packSizes.map((size) => ({ product, size })),
+);
 
 export function Combos({ basePath }: { basePath: string }) {
   const offers = useQuery().get("ofertas") === "1";
@@ -226,15 +223,12 @@ export function Combos({ basePath }: { basePath: string }) {
               href={productHref(basePath, product.slug, size)}
             >
               <div className="commerce-combo-art" aria-hidden="true">
-                {[0, 1, 2].map((offset) => (
-                  <div key={offset}>
-                    <CommerceArtwork
-                      product={product}
-                      basePath={basePath}
-                      context={offers ? "promotional" : "pack"}
-                    />
-                  </div>
-                ))}
+                <span className="commerce-pack-count">×{size}</span>
+                <CommerceArtwork
+                  product={product}
+                  basePath={basePath}
+                  context={offers ? "promotional" : "pack"}
+                />
               </div>
               <div className="commerce-card-info">
                 <h2>
@@ -301,13 +295,6 @@ export function PackSelector({
                     data-volume={size}
                     aria-hidden="true"
                   >
-                    {size > 3 && (
-                      <CommerceArtwork
-                        product={product}
-                        basePath={basePath}
-                        context="pack"
-                      />
-                    )}
                     <CommerceArtwork
                       product={product}
                       basePath={basePath}

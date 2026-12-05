@@ -599,7 +599,7 @@ async function loadLibrary() {
       if (!response.ok) continue;
       const registry = await response.json();
       for (const [id, entry] of Object.entries(registry)) {
-        if (!entry.photo?.src || !/^assets\//.test(entry.photo.src)) continue;
+        if (!entry.active || !entry.photo?.src || !/^assets\//.test(entry.photo.src)) continue;
         const resource = entry.photo.optimizedSrc || entry.photo.src;
         if (!/^assets\//.test(resource)) continue;
         const photo = new URL("../" + resource, response.url);

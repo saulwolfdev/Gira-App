@@ -104,11 +104,13 @@ export function ImageComparison({ basePath }: { basePath: string }) {
               setProduct(event.target.value as ProductImageKey)
             }
           >
-            {Object.entries(productArtwork).map(([key, entry]) => (
-              <option key={key} value={key}>
-                {entry.name}
-              </option>
-            ))}
+            {Object.entries(productArtwork)
+              .filter(([, entry]) => entry.active)
+              .map(([key, entry]) => (
+                <option key={key} value={key}>
+                  {entry.name}
+                </option>
+              ))}
           </select>
         </label>
 

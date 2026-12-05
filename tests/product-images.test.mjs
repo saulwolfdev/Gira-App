@@ -16,7 +16,7 @@ test("las fotos vinculadas conservan PNG originales y referencian WebP más livi
     assert.equal(canonicalId, id);
     assert.deepEqual(packs, [3, 6, 12]);
     const [original, optimized] = await Promise.all(
-      [photo.src, photo.optimizedSrc].map((file) => readFile("public/" + file)),
+      [photo.originalSrc, photo.optimizedSrc].map((file) => readFile("public/" + file)),
     );
     assert.equal(original.toString("ascii", 12, 16), "IHDR");
     assert.equal(original.readUInt32BE(16), photo.width);
@@ -32,7 +32,7 @@ test("la copia histórica selecciona la foto por nombre y conserva el fallback h
   const integrated = withLegacyProductImages(original, registry);
   assert.match(integrated, /giraProductPhotos\[P\[i\]\.n\]/);
   assert.match(integrated, /assets\/products\/brahma-chopp\.webp/);
-  assert.match(integrated, /assets\/products\/heineken\.png/);
+  assert.match(integrated, /assets\/products\/heineken-cutout\.png/);
   assert.match(integrated, /Botella ilustrativa/);
   assert.equal(registry.quilmes.photo, null);
 });

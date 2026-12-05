@@ -17,6 +17,8 @@ export interface ProductPhoto {
 interface ProductArtwork {
   id?: string;
   name: string;
+  active: boolean;
+  capacityMl?: number;
   placeholder: { glass: string; label: string };
   photo: ProductPhoto | null;
 }

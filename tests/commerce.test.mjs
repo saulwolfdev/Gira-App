@@ -135,19 +135,17 @@ test("el carrito React conserva los datos previos y entrega los packs y envases 
   assert.match(html, /data-a="address"/);
 });
 
-test("un local cerrado no modifica el carrito y Corona no cobra retornables", async () => {
+test("un local cerrado y un producto retirado no modifican el carrito", async () => {
   const session = storage();
   const shared = storage();
   const clientKey = "gira-client-v7";
   const commonKey = "gira-shared-v7";
   shared.setItem(commonKey, JSON.stringify({ online: false }));
   const { addPack, products } = await loadCommerce(session, shared);
-  assert.match(addPack(products[3], 3, 3), /cerrado/);
+  assert.match(addPack(products[1], 3, 3), /cerrado/);
   assert.equal(session.getItem(clientKey), null);
 
   shared.setItem(commonKey, JSON.stringify({ online: true }));
-  assert.equal(addPack(products[3], 3, 3), "");
-  assert.deepEqual(JSON.parse(session.getItem(clientKey)).cart, [
-    { i: 3, q: 3, count: 1, envases: 0 },
-  ]);
+  assert.match(addPack(products[3], 3, 3), /salió del catálogo/);
+  assert.equal(session.getItem(clientKey), null);
 });

@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "../styles/globals.css";
@@ -13,6 +14,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="es-AR">
       <body>
         <div id="app">{children}</div>
+        <Script src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/workspace-navigation.js"} />
       </body>
     </html>
   );

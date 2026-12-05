@@ -9,3 +9,9 @@
 - Usar datos mock sin credenciales. Firebase es opcional y los flujos existentes no lo usan. No desplegar a producción sin aprobación.
 - Verificar sintaxis, rutas, comportamiento y responsive según el cambio. Ver `docs/arquitectura.md`, `docs/vscode.md` y `docs/deployment.md`.
 - Tratar los SVG de producto como placeholders. Incorporar fotografías aprobadas mediante el registro de assets y validar las composiciones en Image Lab.
+
+## Dirección visual V6
+
+- Usar [identidad principal](docs/design/references/gira-primary-visual-reference.png) y [composición y profundidad](docs/design/references/gira-composition-reference.jpg) como referencias obligatorias. La segunda aporta superposición, volumen y ruptura de marco. El acento comercial sigue siendo lima.
+- El catálogo activo contiene Brahma Chopp y Heineken de 1 litro, con packs x3, x6 y x12. Conservar IDs, precios, pedidos previos y reglas de V7.
+- Los recursos originales se preservan. En las composiciones nuevas, usar las fotografías aisladas del registro y resolver iluminación y sombra ambiental como capas independientes. Ver [dirección](docs/design/visual-direction.md) y [sistema de imágenes](docs/design/image-system.md).

@@ -1,4 +1,5 @@
 import {
+  readFile,
   cp,
   copyFile,
   lstat,
@@ -86,6 +87,8 @@ if (ecosystem) {
     await cp("storybook-static", resolve(output, "storybook"), {
       recursive: true,
     });
+    const index = resolve(output, "storybook/index.html");
+    await writeFile(index, (await readFile(index, "utf8")).replace("</head>", '<script src="../workspace-navigation.js" defer></script></head>'));
   } catch (error) {
     console.warn(
       "Storybook quedó fuera de esta exportación. La aplicación está lista en ecosystem/.",
@@ -101,5 +104,8 @@ if (ecosystem) {
     ),
   );
   await copyBrandSurfaces("preview");
+  for (const name of ["workspace-navigation.js", "workspace-navigation.css"]) {
+    await copyFile("public/" + name, "preview/" + name);
+  }
   await cp("public/assets", "preview/assets", { recursive: true });
 }

@@ -190,7 +190,7 @@
   border: 1px solid var(--color-commerce-border);
   border-radius: var(--radius-24);
   background:
-    radial-gradient(ellipse at 85% 85%, #e3ae1d22, transparent 52%),
+    radial-gradient(ellipse at 77% 72%, color-mix(in srgb, var(--color-accent) 13%, transparent), transparent 52%),
     var(--gradient-commerce-product), var(--gradient-commerce-surface),
     var(--color-commerce-surface);
 }
@@ -271,10 +271,10 @@
   display: flex;
   justify-content: center;
   align-items: end;
-  right: 6%;
-  bottom: var(--space-16);
-  height: min(104%, 440px);
-  width: 41%;
+  right: 2%;
+  bottom: var(--space-8);
+  height: 106%;
+  width: 49%;
   pointer-events: none;
 }
 .store-hero-art::before {
@@ -293,12 +293,8 @@
   filter: drop-shadow(0 10px 10px #000a) drop-shadow(0 0 22px #eea7272e);
 }
 
-.store-hero-art:has([data-image-status="ready"])::before {
-  content: none;
-}
-
 .store-hero-art .product-image[data-image-status] {
-  filter: none;
+  z-index: 1;
 }
 
 .store-shortcuts,

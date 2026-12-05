@@ -50,6 +50,12 @@ export const products = [
   },
 ] as const;
 
+export const activeProducts = [products[1], products[0]] as const;
+
+export function isActiveProduct(product: Product) {
+  return activeProducts.some(({ id }) => id === product.id);
+}
+
 export const packSizes = [3, 6, 12] as const;
 export type PackSize = (typeof packSizes)[number];
 export type Product = (typeof products)[number];

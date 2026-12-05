@@ -224,21 +224,18 @@
   height: 90px;
 }
 
-.commerce-combo-art > div {
-  flex: 1 1 0;
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  height: 85%;
+.commerce-pack-count {
+  position: absolute;
+  inset: auto auto 4px 0;
+  font-size: clamp(16px, 4vw, 26px);
+  font-weight: 900;
+  color: var(--color-accent);
 }
 
-.commerce-combo-art > div + div {
-  margin-left: -12%;
-}
-
-.commerce-combo-art > div:nth-child(2) {
-  z-index: 1;
-  height: 100%;
+.commerce-combo-art > .product-image {
+  width: 84%;
+  height: 112%;
+  margin-inline-start: 15%;
 }
 
 .commerce-circle {
@@ -260,8 +257,7 @@
   isolation: isolate;
   position: relative;
   padding-block: var(--space-12, 12px);
-  background: var(--gradient-commerce-ambient);
-  overflow: clip;
+  background: radial-gradient(ellipse at 69% 63%, color-mix(in srgb, var(--color-accent) 9%, transparent), transparent 64%);
 }
 
 .commerce-detail-copy {
@@ -305,7 +301,7 @@
 .commerce-detail-art {
   display: grid;
   place-items: center;
-  height: clamp(180px, 54vw, 310px);
+  height: clamp(215px, 63vw, 350px);
   align-self: end;
   transform: rotate(7deg);
 }
@@ -557,17 +553,6 @@ dl.commerce-summary {
 .commerce-pack-art .bottle {
   width: auto;
   height: 100%;
-}
-
-.commerce-pack-art[data-volume="6"] > :first-child,
-.commerce-pack-art[data-volume="12"] > :first-child {
-  height: 78%;
-  margin-inline-end: -8px;
-}
-
-.commerce-pack-art[data-volume="12"] > :first-child {
-  height: 94%;
-  transform: rotate(-8deg);
 }
 
 .commerce-packs input:disabled,

@@ -6,7 +6,7 @@
       "label": "#e3eddb"
     },
     "photo": {
-      "src": "assets/products/heineken.png",
+      "src": "assets/products/heineken-cutout.png",
       "optimizedSrc": "assets/products/heineken.webp",
       "width": 768,
       "height": 1024,
@@ -14,9 +14,9 @@
       "presentation": {
         "position": "39% 50%",
         "scale": 1,
-        "glow": "#a7cc29",
-        "fadeFoot": true
-      }
+        "glow": "#2e8952"
+      },
+      "originalSrc": "assets/products/heineken.png"
     },
     "id": "heineken",
     "brand": "Heineken",
@@ -33,7 +33,9 @@
       "thumbnail",
       "cart",
       "promotional"
-    ]
+    ],
+    "active": true,
+    "capacityMl": 1000
   },
   "brahma": {
     "name": "Brahma",
@@ -42,7 +44,7 @@
       "label": "#e32c24"
     },
     "photo": {
-      "src": "assets/products/brahma-chopp.png",
+      "src": "assets/products/brahma-chopp-cutout.png",
       "optimizedSrc": "assets/products/brahma-chopp.webp",
       "width": 768,
       "height": 1024,
@@ -50,9 +52,9 @@
       "presentation": {
         "position": "58% 50%",
         "scale": 1,
-        "glow": "#a5b73c",
-        "fadeFoot": true
-      }
+        "glow": "#d3873b"
+      },
+      "originalSrc": "assets/products/brahma-chopp.png"
     },
     "id": "brahma-chopp",
     "brand": "Brahma",
@@ -69,7 +71,9 @@
       "thumbnail",
       "cart",
       "promotional"
-    ]
+    ],
+    "active": true,
+    "capacityMl": 1000
   },
   "stella-artois": {
     "name": "Stella Artois",
@@ -84,7 +88,8 @@
       3,
       6,
       12
-    ]
+    ],
+    "active": false
   },
   "corona": {
     "name": "Corona",
@@ -99,7 +104,8 @@
       3,
       6,
       12
-    ]
+    ],
+    "active": false
   },
   "quilmes": {
     "name": "Quilmes",
@@ -114,7 +120,8 @@
       3,
       6,
       12
-    ]
+    ],
+    "active": false
   },
   "miller": {
     "name": "Miller",
@@ -129,6 +136,7 @@
       3,
       6,
       12
-    ]
+    ],
+    "active": false
   }
 }

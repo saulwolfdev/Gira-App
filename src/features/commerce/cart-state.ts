@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import {
   deliveryZones,
   isPackSize,
+  isActiveProduct,
   products,
   type PackSize,
   type Product,
@@ -74,6 +75,7 @@ function parseCart(value: unknown): CartLine[] {
       typeof line !== "object" ||
       !Number.isInteger(line.i) ||
       !products[line.i] ||
+      !isActiveProduct(products[line.i]) ||
       !isPackSize(line.q) ||
       !Number.isSafeInteger(line.count) ||
       line.count < 1
@@ -172,6 +174,7 @@ export function setDeliveryZone(zone: string) {
 }
 
 export function addPack(product: Product, size: PackSize, envases: number) {
+  if (!isActiveProduct(product)) return "Este producto salió del catálogo.";
   const state = readCommerceState(snapshot());
   if (!shopIsOpen(state)) return "El local está cerrado.";
   if (

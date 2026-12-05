@@ -56,6 +56,7 @@ export type ProductImageProps = ImageIdentity & {
   overflow?: CSSProperties["overflow"];
   scale?: number;
   glow?: boolean | string;
+  glowColor?: string;
   glowIntensity?: number;
   shadow?: boolean;
   className?: string;
@@ -165,6 +166,7 @@ export function ProductImage({
   overflow,
   scale,
   glow,
+  glowColor,
   glowIntensity = 0.25,
   shadow = false,
   className,
@@ -190,14 +192,14 @@ export function ProductImage({
     "--image-anchor-x": anchor?.[1] ?? "50%",
     "--image-anchor-y": anchor?.[2] ?? "50%",
     "--image-glow":
-      typeof glow === "string"
+      glowColor ??
+      (typeof glow === "string"
         ? glow
         : glow
           ? (registeredPresentation?.glow ?? "var(--color-accent)")
-          : undefined,
-    "--image-glow-intensity": glow
-      ? Math.min(1, Math.max(0, glowIntensity))
-      : undefined,
+          : undefined),
+    "--image-glow-intensity":
+      glow || glowColor ? Math.min(1, Math.max(0, glowIntensity)) : undefined,
   };
 
   if (!artwork.photo) {
