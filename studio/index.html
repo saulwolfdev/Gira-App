@@ -20,6 +20,7 @@
         padding: 24px;
         display: grid;
         grid-template-columns: 320px minmax(0, 1fr);
+        align-items: start;
         gap: 24px;
       }
       h1 {
@@ -37,12 +38,20 @@
         gap: 16px;
         background: var(--canvas);
         min-width: 0;
+        position: sticky;
+        top: 12px;
+        max-height: calc(100dvh - 24px);
+        overflow: auto;
+        overscroll-behavior: contain;
       }
+      .preview details { width: 100%; }
+      .preview summary { cursor: pointer; color: var(--text); padding: 8px 0; }
+      .preview details p { margin: 8px 0; }
       canvas {
         display: block;
         max-width: 100%;
         width: auto;
-        max-height: 75vh;
+        max-height: 58dvh;
         object-fit: contain;
         box-shadow: var(--shadow-overlay);
       }
@@ -81,12 +90,20 @@
         }
         .preview {
           grid-row: 1;
+          z-index: 5;
+          top: 0;
+          padding: 8px 12px;
+          gap: 4px;
+          max-height: 52dvh;
         }
+        .preview details[open] { max-height: 16dvh; overflow: auto; }
+        .preview summary { padding: 4px 0; font-size: 13px; }
+        .preview #status { font-size: 11px; }
         header {
           padding: 16px;
         }
         canvas {
-          max-height: 55vh;
+          max-height: 31dvh;
         }
       }
       .library-thumbnails {
@@ -245,6 +262,16 @@
         <p><small>Las imágenes importadas se procesan localmente.</small></p>
       </section>
       <section class="panel preview">
+        <canvas
+          id="art"
+          width="1080"
+          height="1350"
+          aria-label="Vista previa del flyer"
+        ></canvas
+        ><small id="status" role="status"
+          >Vista previa editable · no publicada</small
+        >
+        <details id="export-tools"><summary>Exportar y guardar pieza</summary>
         <div class="actions">
           <button class="primary" id="export">Exportar PNG</button
           ><button id="save">Guardar proyecto</button
@@ -270,17 +297,10 @@
         <p id="canva-status">
           Buscando un diseño vinculado para la plantilla y el formato.
         </p>
-        <canvas
-          id="art"
-          width="1080"
-          height="1350"
-          aria-label="Vista previa del flyer"
-        ></canvas
-        ><small id="status" role="status"
-          >Vista previa editable · no publicada</small
-        >
+        </details>
       </section>
     </main>
+    <script>document.getElementById("export-tools").open = matchMedia("(min-width: 761px)").matches;</script>
     <script src="studio.js" type="module"></script>
   </body>
 </html>
