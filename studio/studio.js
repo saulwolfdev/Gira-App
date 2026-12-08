@@ -73,7 +73,7 @@ function applyTemplate() {
   if (preset.brand) {
     clearImages();
     const b = preset.brand;
-    const fields = {"brand-code":b.code,"brand-font":"Roboto","brand-weight":"900","brand-bg":b.bg,"brand-fg":b.fg,"brand-type":b.composition,"brand-symbol":b.symbol,"brand-size":"100","brand-space":"-2","brand-leading":"100","brand-symbol-opacity":"65",accent:b.accent};
+    const fields = {"brand-code":b.code,"brand-font":"Roboto","brand-weight":"900","brand-bg":b.bg,"brand-fg":b.fg,"brand-muted":b.bg.toLowerCase()==="#c6ff00"?"#41463b":b.bg.toLowerCase()==="#edede7"?"#555750":"#a9aeaa","brand-type":b.composition,"brand-symbol":b.symbol,"brand-size":"100","brand-space":"-2","brand-leading":"100","brand-symbol-opacity":"65",accent:b.accent};
     for (const [id,val] of Object.entries(fields)) element(id).value=val;
   }
   if (preset.brand) void document.fonts?.load('900 24px "Roboto"').then(draw).catch(()=>{});
