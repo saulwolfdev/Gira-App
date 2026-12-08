@@ -1,3 +1,4 @@
+import { brandFields, renderBrand } from "./brand-type.js";
 import { exportCanvaDeck } from "./editable-deck.js";
 
 const element = (id) => document.getElementById(id);
@@ -12,6 +13,7 @@ let layerName;
 const copyFields = ["headline", "subtitle", "price", "cta"];
 const editableFields = [
   ...copyFields,
+  ...brandFields,
   "brand-name",
   "template",
   "format",
@@ -61,6 +63,20 @@ function applyTemplate() {
   copyFields.forEach((field) => {
     element(field).value = preset.copy[field];
   });
+  const wasBrand = !element("brand-controls").hidden;
+  element("brand-controls").hidden = !preset.brand;
+  for (const id of ["price","pack","registered-asset","library-thumbnails","library-status","asset","background","layout","brightness","contrast","scale","position","vertical","opacity","rotation","product-layer","crop","margin","gradient","glow"]) {
+    element(id).hidden = Boolean(preset.brand);
+    document.querySelector('label[for="'+id+'"]')?.toggleAttribute("hidden",Boolean(preset.brand));
+  }
+  if (wasBrand && !preset.brand) element("accent").value=token(contract.roles.accent);
+  if (preset.brand) {
+    clearImages();
+    const b = preset.brand;
+    const fields = {"brand-code":b.code,"brand-font":"Roboto","brand-weight":"900","brand-bg":b.bg,"brand-fg":b.fg,"brand-type":b.composition,"brand-symbol":b.symbol,"brand-size":"100","brand-space":"-2","brand-leading":"100","brand-symbol-opacity":"65",accent:b.accent};
+    for (const [id,val] of Object.entries(fields)) element(id).value=val;
+  }
+  if (preset.brand) void document.fonts?.load('900 24px "Roboto"').then(draw).catch(()=>{});
   element("layout").value = "auto";
   element("pack").value = "";
   const target = contract.layouts[preset.layout].product;
@@ -249,6 +265,13 @@ function capturePicture(source, name, trim) {
 function draw() {
   if (!contract) return;
   const { width, height } = contract.formats[value("format")];
+  if (activeTemplate().brand) {
+    renderBrand(canvas,value,exportLayers,capturePicture,width,height);
+    element("canva").disabled=false;
+    element("canva-reference").hidden=true;
+    element("canva-status").textContent="PPTX con textos y fondo editables, y símbolo como capa gráfica separada. Importalo en Canva.";
+    return;
+  }
   const layout = contract.layouts[activeTemplate().layout];
   const color = Object.fromEntries(
     Object.entries(contract.roles).map(([key, name]) => [key, token(name)]),
@@ -663,7 +686,7 @@ async function boot() {
     for (const id of editableFields)
       element(id).addEventListener(
         "input",
-        id === "template" ? applyTemplate : draw,
+        id === "template" ? applyTemplate : id === "brand-font" || id === "brand-weight" ? () => { draw(); void document.fonts?.load(value("brand-weight") + " 24px \"" + value("brand-font") + "\"").then(draw).catch(()=>{}); } : draw,
       );
     for (const id of Object.keys(imageSlots))
       element(id).addEventListener("change", (event) => {
