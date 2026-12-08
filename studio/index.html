@@ -6,6 +6,7 @@
     <title>GIRA · Brand Studio</title>
     <link rel="stylesheet" href="tokens.css" />
     <style>
+      [hidden] { display: none !important; }
       header {
         display: flex;
         align-items: center;
@@ -107,6 +108,7 @@
       }
     </style>
   <script src="../workspace-navigation.js" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@400;500;700;900&display=swap"/>
   </head>
   <body>
     <header>
@@ -124,7 +126,17 @@
         <h1>Editor de piezas</h1>
         <label for="template">Plantilla</label
         ><select id="template"></select
-        ><label for="format">Formato</label
+        ><div id="brand-controls" hidden><h2>Instinto nocturno · Type Lab</h2><label for="brand-code">Código / territorio</label><input id="brand-code" type="text"/>
+<label for="brand-font">Tipografía</label><select id="brand-font"><option>Roboto</option><option>Roboto Condensed</option><option>Arial</option></select>
+<label for="brand-weight">Peso</label><select id="brand-weight"><option>400</option><option>500</option><option>700</option><option>900</option></select>
+<label for="brand-bg">Fondo</label><input id="brand-bg" type="color"/>
+<label for="brand-fg">Texto</label><input id="brand-fg" type="color"/>
+<label for="brand-type">Composición</label><select id="brand-type"><option value="split">Manifiesto partido</option><option value="center">Editorial centrada</option><option value="clock">Hora / estado</option><option value="repeat">Repetición</option></select>
+<label for="brand-symbol">Recurso gráfico</label><select id="brand-symbol"><option value="none">Ninguno</option><option value="line">Divisor</option><option value="radar">Radar</option><option value="nodes">Manada / nodos</option><option value="wave">Frecuencia</option><option value="trace">Rastros</option></select>
+<label for="brand-size">Escala</label><input id="brand-size" type="range" min="60" max="140" value="100"/>
+<label for="brand-space">Tracking</label><input id="brand-space" type="range" min="-5" max="8" value="-2"/>
+<label for="brand-leading">Interlineado</label><input id="brand-leading" type="range" min="80" max="150" value="100"/>
+<label for="brand-symbol-opacity">Intensidad del recurso</label><input id="brand-symbol-opacity" type="range" min="0" max="100" value="65"/></div><label for="format">Formato</label
         ><select id="format"></select
         ><label for="brand-name">Logotipo textual</label
         ><input id="brand-name" maxlength="24" /><label for="headline"

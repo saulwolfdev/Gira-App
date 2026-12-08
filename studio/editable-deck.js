@@ -98,10 +98,10 @@ function textShape(layer, id) {
         '"><a:lnSpc><a:spcPct val="113000"/></a:lnSpc></a:pPr><a:r>' +
         '<a:rPr lang="es-AR" sz="' +
         pointSize +
-        '" b="' +
+        '" spc="' + Math.round((layer.tracking || 0)*75) + '" b="' +
         (Number(layer.weight) >= 700 ? 1 : 0) +
         '">' +
-        fill(layer.color) +
+        (layer.outline ? '<a:ln w="19050">'+fill(layer.color)+'</a:ln><a:noFill/>' : fill(layer.color)) +
         '<a:latin typeface="' +
         escapeXml(font) +
         '"/></a:rPr><a:t>' +

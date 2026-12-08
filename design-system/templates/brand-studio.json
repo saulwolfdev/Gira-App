@@ -26,7 +26,13 @@
   "canvaReference": {
     "1350": "https://www.canva.com/design/DAHcxyn2k-I/CTPX7txTQBFVSiyuCnyibw/edit"
   },
-  "formatOrder": ["1350", "1920", "1080", "630", "312"],
+  "formatOrder": [
+    "1350",
+    "1920",
+    "1080",
+    "630",
+    "312"
+  ],
   "roles": {
     "canvas": "--bg",
     "foreground": "--text",
@@ -113,47 +119,132 @@
   "layouts": {
     "editorial": {
       "align": "left",
-      "text": [0.07, 0.27, 0.54],
-      "product": [0.78, 0.84],
-      "halo": [0.77, 0.57, 0.7],
-      "logo": [0.07, 0.05],
-      "footer": [0.07, 0.86],
+      "text": [
+        0.07,
+        0.27,
+        0.54
+      ],
+      "product": [
+        0.78,
+        0.84
+      ],
+      "halo": [
+        0.77,
+        0.57,
+        0.7
+      ],
+      "logo": [
+        0.07,
+        0.05
+      ],
+      "footer": [
+        0.07,
+        0.86
+      ],
       "display": 0.115
     },
     "manifesto": {
       "align": "center",
-      "text": [0.12, 0.28, 0.76],
-      "product": [0.5, 0.74],
-      "halo": [0.47, 0.36, 0.68],
-      "logo": [0.12, 0.07],
-      "footer": [0.12, 0.82],
+      "text": [
+        0.12,
+        0.28,
+        0.76
+      ],
+      "product": [
+        0.5,
+        0.74
+      ],
+      "halo": [
+        0.47,
+        0.36,
+        0.68
+      ],
+      "logo": [
+        0.12,
+        0.07
+      ],
+      "footer": [
+        0.12,
+        0.82
+      ],
       "display": 0.132
     },
     "showcase": {
       "align": "left",
-      "text": [0.07, 0.26, 0.48],
-      "product": [0.76, 0.88],
-      "halo": [0.79, 0.64, 0.61],
-      "logo": [0.07, 0.055],
-      "footer": [0.07, 0.82],
+      "text": [
+        0.07,
+        0.26,
+        0.48
+      ],
+      "product": [
+        0.76,
+        0.88
+      ],
+      "halo": [
+        0.79,
+        0.64,
+        0.61
+      ],
+      "logo": [
+        0.07,
+        0.055
+      ],
+      "footer": [
+        0.07,
+        0.82
+      ],
       "display": 0.11
     },
     "pack": {
       "align": "right",
-      "text": [0.45, 0.27, 0.49],
-      "product": [0.26, 0.86],
-      "halo": [0.26, 0.58, 0.63],
-      "logo": [0.07, 0.05],
-      "footer": [0.45, 0.84],
+      "text": [
+        0.45,
+        0.27,
+        0.49
+      ],
+      "product": [
+        0.26,
+        0.86
+      ],
+      "halo": [
+        0.26,
+        0.58,
+        0.63
+      ],
+      "logo": [
+        0.07,
+        0.05
+      ],
+      "footer": [
+        0.45,
+        0.84
+      ],
       "display": 0.114
     },
     "info": {
       "align": "left",
-      "text": [0.095, 0.33, 0.74],
-      "product": [0.78, 0.82],
-      "halo": [0.94, 0.54, 0.62],
-      "logo": [0.095, 0.07],
-      "footer": [0.095, 0.84],
+      "text": [
+        0.095,
+        0.33,
+        0.74
+      ],
+      "product": [
+        0.78,
+        0.82
+      ],
+      "halo": [
+        0.94,
+        0.54,
+        0.62
+      ],
+      "logo": [
+        0.095,
+        0.07
+      ],
+      "footer": [
+        0.095,
+        0.84
+      ],
       "display": 0.1
     }
   },
@@ -301,6 +392,126 @@
         "cta": "Muy pronto"
       },
       "canva": {}
+    },
+    {
+      "id": "brand-instinto",
+      "label": "Instinto nocturno · Instinto",
+      "layout": "manifesto",
+      "copy": {
+        "headline": "NO ES\nCASUAL.\nES\nINSTINTO.",
+        "subtitle": "NATURALEZA NOCTURNA.",
+        "price": "",
+        "cta": ""
+      },
+      "canva": {},
+      "brand": {
+        "code": "001 / INSTINTO",
+        "bg": "#101110",
+        "fg": "#F3F3EE",
+        "accent": "#C6FF00",
+        "composition": "split",
+        "symbol": "line"
+      }
+    },
+    {
+      "id": "brand-territorio",
+      "label": "Instinto nocturno · Territorio",
+      "layout": "manifesto",
+      "copy": {
+        "headline": "LA CALLE\nNOS LLAMA.",
+        "subtitle": "BUENOS AIRES / AFTER DARK",
+        "price": "",
+        "cta": ""
+      },
+      "canva": {},
+      "brand": {
+        "code": "002 / TERRITORIO",
+        "bg": "#C6FF00",
+        "fg": "#111111",
+        "accent": "#111111",
+        "composition": "center",
+        "symbol": "radar"
+      }
+    },
+    {
+      "id": "brand-los-nuestros",
+      "label": "Instinto nocturno · Los nuestros",
+      "layout": "manifesto",
+      "copy": {
+        "headline": "LOS\nNUESTROS.",
+        "subtitle": "NOS ENTENDEMOS SIN HABLAR.",
+        "price": "",
+        "cta": ""
+      },
+      "canva": {},
+      "brand": {
+        "code": "003 / MANADA",
+        "bg": "#191919",
+        "fg": "#F2F2ED",
+        "accent": "#C6FF00",
+        "composition": "center",
+        "symbol": "nodes"
+      }
+    },
+    {
+      "id": "brand-modo-nocturno",
+      "label": "Instinto nocturno · Modo nocturno",
+      "layout": "manifesto",
+      "copy": {
+        "headline": "00:01\nMODO NOCTURNO\nACTIVADO.",
+        "subtitle": "OTRA HORA. OTRA ENERGÍA.",
+        "price": "",
+        "cta": ""
+      },
+      "canva": {},
+      "brand": {
+        "code": "004 / AFTER DARK",
+        "bg": "#EDEDE7",
+        "fg": "#111111",
+        "accent": "#111111",
+        "composition": "clock",
+        "symbol": "none"
+      }
+    },
+    {
+      "id": "brand-frecuencia",
+      "label": "Instinto nocturno · Frecuencia",
+      "layout": "manifesto",
+      "copy": {
+        "headline": "SEGUÍ\nTU INSTINTO.",
+        "subtitle": "LA NOCHE TIENE SU FRECUENCIA.",
+        "price": "",
+        "cta": ""
+      },
+      "canva": {},
+      "brand": {
+        "code": "005 / SIGNAL",
+        "bg": "#101110",
+        "fg": "#F3F3EE",
+        "accent": "#C6FF00",
+        "composition": "center",
+        "symbol": "wave"
+      }
+    },
+    {
+      "id": "brand-pinto",
+      "label": "Instinto nocturno · Pintó",
+      "layout": "manifesto",
+      "copy": {
+        "headline": "PINTÓ.",
+        "subtitle": "SIN TANTO PLAN.",
+        "price": "",
+        "cta": ""
+      },
+      "canva": {},
+      "brand": {
+        "code": "006 / IMPULSO",
+        "bg": "#C6FF00",
+        "fg": "#111111",
+        "accent": "#111111",
+        "composition": "repeat",
+        "symbol": "trace"
+      }
     }
   ]
 }
