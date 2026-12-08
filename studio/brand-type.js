@@ -44,17 +44,17 @@ export function renderBrand(canvas, v, layers, capture, width, height) {
   let lines=v("headline").split("\n").map(s=>s.trim()).filter(Boolean).slice(0,12);
   if(mode==="repeat"&&lines.length===1)lines=Array(3).fill(lines[0]);
   const region=height*(height<width?.58:.59), start=(height-region)/2;
-  const step=Math.min(region/Math.max(1,lines.length),u*.20*leading);
+  const step=Math.min(region/Math.max(1,lines.length),u*(mode==="clock"?.23:.20)*leading);
   const total=step*lines.length;
   const y0=start+(region-total)/2-(symbol==="nodes"?u*.055:0);
   lines.forEach((line,i)=>{
     const y=y0+i*step;
     const isBlock=mode==="clock"&&i===1;
-    if(isBlock)rect("Bloque de estado",margin,y,span,step*.86,fg);
-    const color=isBlock?accent===fg?bg:accent:mode==="split"&&i>=Math.ceil(lines.length/2)?accent:i===lines.length-1&&mode==="center"?accent:fg;
-    text("Titular "+(i+1),line,margin,y,span,step,Math.min(u*.17*scale,step*.86),color,mode==="split"||mode==="repeat"?"left":"center",weight,mode==="repeat"&&i%2===1);
+    if(isBlock)rect("Bloque de estado",margin,y+step*.12,span,step*.76,accent);
+    const color=isBlock?bg:mode==="split"&&i>=Math.ceil(lines.length/2)?accent:i===lines.length-1&&mode==="center"?accent:fg;
+    text("Titular "+(i+1),line,margin,y+(isBlock?step*.23:mode==="clock"&&i===2?step*.18:0),span,isBlock?step*.55:mode==="clock"&&i===2?step*.74:step,Math.min(u*(mode==="clock"?(i===0?.22:i===1?.075:.063):.17)*scale,step*.86),color,mode==="split"||mode==="repeat"?"left":"center",weight,mode==="repeat"&&i%2===1);
   });
   text("Bajada",v("subtitle"),margin,height*.85,span,height*.055,small,fg,"left","500",false,0);
-  text("Pie",v("cta"),margin,height*.90,span,height*.04,u*.025,fg,"left","400",false,0);
-  text("Edad","SOLO PARA MAYORES DE 18 AÑOS",margin,height*.95,span,height*.035,u*.019,fg,"left","400",false,0);
+  text("Pie",v("cta"),margin,height*.90,span,height*.04,u*.030,fg,"left","700",false,0);
+  text("Edad","SOLO +18 · CONSUMO RESPONSABLE",margin,height*.95,span,height*.035,u*.019,fg,"left","400",false,0);
 }
