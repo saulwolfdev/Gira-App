@@ -39,3 +39,22 @@ function Quote({
     </section>
   );
 }
+
+export function PackDetailTemplate({ children }: { children: React.ReactNode }) {
+  return (
+    <section className="pack-detail" aria-label="Detalle de pack">
+      <small>GIRA / CATÁLOGO</small>
+      <h2>Elegí la cantidad</h2>
+      {children}
+      <p>El subtotal corresponde a las bebidas. El envío se calcula por separado.</p>
+    </section>
+  );
+}
+
+export function PackDetailPage(props: PackQuoteProps) {
+  return (
+    <PackDetailTemplate>
+      <PackQuote {...props} />
+    </PackDetailTemplate>
+  );
+}

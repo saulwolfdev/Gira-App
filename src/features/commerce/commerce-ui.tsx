@@ -1,5 +1,6 @@
 "use client";
 
+import { PackPrice } from "../../components/ui/pack-price";
 import { useId, useState, useSyncExternalStore } from "react";
 
 import { Icon } from "../../components/ui/icon";
@@ -303,7 +304,7 @@ export function PackSelector({
                   </span>
                 )}
                 <b>x{size}</b>
-                <small>{formatPrice(price)}</small>
+                <PackPrice amount={price} />
                 {outOfStock ? (
                   <small>Sin stock</small>
                 ) : (
@@ -615,3 +616,4 @@ export function Cart({ basePath }: { basePath: string }) {
     </section>
   );
 }
+

@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { activeProducts } from "../src/features/commerce/catalog";
-import { PackQuote } from "../src/features/commerce/pack-quote";
+import { PackDetailPage, PackQuote } from "../src/features/commerce/pack-quote";
 
 const meta = {
+  id: "gira-pack-quote",
   title: "GIRA/Producto/Cotización de pack",
   component: PackQuote,
   args: { product: activeProducts[0], basePath: "", available: 24, initialSize: 6 },
@@ -44,3 +45,7 @@ export const Recuperacion: Story = {
 export const Agotado: Story = { args: { available: 0 } };
 export const Fotografia: Story = { args: { variant: "visual" } };
 export const OtraMarca: Story = { args: { product: activeProducts[1] } };
+export const Pagina: Story = {
+  args: { available: 5 },
+  render: (args) => <PackDetailPage {...args} />,
+};
