@@ -25,3 +25,4 @@ Requiere Node 24 recomendado (mínimo 22.12). El prototipo original sigue dispon
 - [Validación](docs/validacion.md)
 - [Foundations](design-system/foundations/README.md)
 - [Referencias](design-system/references/README.md)
+- [De la intención a Figma y React · PackQuote](docs/pack-quote.md)

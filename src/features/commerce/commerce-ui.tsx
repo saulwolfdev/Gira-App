@@ -264,7 +264,7 @@ export function PackSelector({
 }: {
   basePath: string;
   product: Product;
-  value: PackSize;
+  value: PackSize | null;
   select: (size: PackSize) => void;
   available: number;
   variant?: "visual" | "compact";
